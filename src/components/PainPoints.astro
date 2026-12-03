@@ -1,6 +1,7 @@
 ---
 // "Today in OpenShift AI": a clickable walk through the manual way, and a switch to the kweights way.
 import SectionHead from "./SectionHead.astro";
+import Logo from "./Logo.astro";
 import TodaySteps from "./pain/TodaySteps.astro";
 import KweightsSteps from "./pain/KweightsSteps.astro";
 ---
@@ -38,7 +39,9 @@ import KweightsSteps from "./pain/KweightsSteps.astro";
     </div>
     <aside class="background" aria-labelledby="background-title">
       <div class="bg-head">
-        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <span class="bg-mark">
+          <Logo iconOnly label="" />
+        </span>
         <div>
           <p class="bg-eyebrow">Background</p>
           <h3 id="background-title">Why kweights exists</h3>
@@ -96,6 +99,22 @@ import KweightsSteps from "./pain/KweightsSteps.astro";
     align-items: center;
     gap: 0.9rem;
     margin-bottom: 1.5rem;
+  }
+
+  .bg-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .bg-mark :global(.kw-logo) {
+    width: 2.6rem;
+    height: 2.6rem;
   }
 
   .bg-eyebrow {
