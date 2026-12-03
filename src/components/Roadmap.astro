@@ -54,7 +54,9 @@ const milestones = [
         <li class:list={{ current: m.current }}>
           <p class="ver">
             <span class="version">{m.version}</span>
-            <span class:list={["tag", m.state === "In progress" ? "tag-today" : "tag-coming"]}>{m.state}</span>
+            <span class:list={["tag", m.state === "In progress" ? "tag-today" : "tag-coming"]}>
+              {m.state}
+            </span>
           </p>
           <h3>{m.title}</h3>
           <ul>

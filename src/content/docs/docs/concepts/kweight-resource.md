@@ -44,29 +44,29 @@ apiVersion: kweights.github.io/v1alpha1
 kind: KWeight
 metadata:
   name: qwen3-8b
-  namespace: team-a                # the data science project
+  namespace: team-a # the data science project
 spec:
   source:
     huggingFace:
       repo: Qwen/Qwen3-8B-GGUF
-      revision: main               # branch, tag or commit; the commit is pinned in status
-      quantization: Q4_K_M         # GGUF only; default: one quantization chosen for you
-      include: []                  # optional globs; empty = the default selection
+      revision: main # branch, tag or commit; the commit is pinned in status
+      quantization: Q4_K_M # GGUF only; default: one quantization chosen for you
+      include: [] # optional globs; empty = the default selection
       exclude: []
-      tokenSecretRef:              # optional, for gated or private models
+      tokenSecretRef: # optional, for gated or private models
         name: hf-token
         key: token
-  target:                          # exactly one of s3 or pvc
+  target: # exactly one of s3 or pvc
     s3:
-      connection: my-s3            # an OpenShift AI S3 connection (Secret) in this namespace
-      path: qwen3-8b               # up to 4 levels
+      connection: my-s3 # an OpenShift AI S3 connection (Secret) in this namespace
+      path: qwen3-8b # up to 4 levels
     # pvc:
     #   claimName: models          # an existing PVC in this namespace; one model per PVC
     #   path: qwen3-8b
     #   markAsModelStorage: true   # set the dashboard annotations (default true)
-  verify: true                     # run the completeness check (default true)
-  deletionPolicy: Retain           # Retain (default) or Delete: delete the files with the KWeight
-  suspend: false                   # true stops a running import; false starts it again
+  verify: true # run the completeness check (default true)
+  deletionPolicy: Retain # Retain (default) or Delete: delete the files with the KWeight
+  suspend: false # true stops a running import; false starts it again
 ```
 
 The source and the target cannot change once the KWeight exists. To import another revision,
@@ -76,23 +76,24 @@ create another KWeight.
 
 ```yaml
 status:
-  phase: Ready                     # Pending, Downloading, Copying, Verifying, Ready, Failed,
-                                   # Suspended, Deleting
+  phase:
+    Ready # Pending, Downloading, Copying, Verifying, Ready, Failed,
+    # Suspended, Deleting
   message: Imported and verified
-  resolvedRevision: a1b2c3d4...    # the commit that was imported
+  resolvedRevision: a1b2c3d4... # the commit that was imported
   format: gguf
   quantization: Q4_K_M
-  files: {total: 3, done: 3}
-  bytes: {total: 5046586572, done: 5046586572}
-  check: {status: OK, issues: []}  # OK, WARN or FAIL
+  files: { total: 3, done: 3 }
+  bytes: { total: 5046586572, done: 5046586572 }
+  check: { status: OK, issues: [] } # OK, WARN or FAIL
   target: s3:my-s3/qwen3-8b
   size: 4.7Gi
-  storageUri: s3://models-bucket/qwen3-8b   # or pvc://models/qwen3-8b
-  deploy:                          # what to pick in the dashboard's Deploy dialog
-    connection: my-s3              # or clusterStorage: models
+  storageUri: s3://models-bucket/qwen3-8b # or pvc://models/qwen3-8b
+  deploy: # what to pick in the dashboard's Deploy dialog
+    connection: my-s3 # or clusterStorage: models
     path: qwen3-8b
   jobName: qwen3-8b-import
-  conditions:                      # Ready, TargetAvailable, Conflict
+  conditions: # Ready, TargetAvailable, Conflict
     - type: Ready
       status: "True"
       reason: Imported

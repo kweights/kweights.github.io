@@ -35,19 +35,19 @@ Who may import where is decided by the cluster's own RBAC.
 
 ## Today and planned
 
-| Feature                                                                    | Status           |
-| -------------------------------------------------------------------------- | ---------------- |
-| Web app: Import, Models and Activity pages                                 | v0.1             |
-| S3 connections of OpenShift AI data science projects, or one shared bucket | v0.1             |
-| Kubernetes RBAC per project, checked with `SubjectAccessReview`            | v0.1             |
-| Sign-in: OpenShift login, OpenID Connect, trusted proxy                    | v0.1             |
-| File selection, completeness checks, provenance file, deploy hint          | v0.1             |
-| Background jobs that survive browser close and restarts                    | v0.1             |
-| Helm chart, Prometheus metrics                                             | v0.1             |
-| `KWeight` custom resource and operator (`oc get kweights`)                 | Preview (v0.2)   |
-| PVC targets, marked as model storage for the dashboard                     | Preview (v0.2)   |
-| Register imported models in Model Registry                                 | Planned, later   |
-| Install from OperatorHub                                                   | Planned, later   |
+| Feature                                                                    | Status         |
+| -------------------------------------------------------------------------- | -------------- |
+| Web app: Import, Models and Activity pages                                 | v0.1           |
+| S3 connections of OpenShift AI data science projects, or one shared bucket | v0.1           |
+| Kubernetes RBAC per project, checked with `SubjectAccessReview`            | v0.1           |
+| Sign-in: OpenShift login, OpenID Connect, trusted proxy                    | v0.1           |
+| File selection, completeness checks, provenance file, deploy hint          | v0.1           |
+| Background jobs that survive browser close and restarts                    | v0.1           |
+| Helm chart, Prometheus metrics                                             | v0.1           |
+| `KWeight` custom resource and operator (`oc get kweights`)                 | Preview (v0.2) |
+| PVC targets, marked as model storage for the dashboard                     | Preview (v0.2) |
+| Register imported models in Model Registry                                 | Planned, later |
+| Install from OperatorHub                                                   | Planned, later |
 
 ## Where to go next
 
