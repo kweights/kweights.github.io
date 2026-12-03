@@ -41,37 +41,37 @@ After `npm ci`, `npm run build` works offline.
 | `src/scripts/`                 | Client scripts: hero replay, step viewer, simulated import (`demo/`)                                                                                                                                                    |
 | `src/data/`                    | Content as data: features, related work, hero and demo models                                                                                                                                                           |
 | `src/styles/`                  | `tokens.css` (brand colours), `global.css`, `mock.css`, `starlight.css`                                                                                                                                                 |
-| `src/content/docs/docs/`       | Documentation pages (Markdown), served under `/docs/`                                                                                                                                                                   |
+| `src/content/docs/docs/`       | Documentation pages, generated from `docs/` in the code repository (do not edit)                                                                                                                                        |
 | `src/sidebar.mjs`              | The documentation sidebar                                                                                                                                                                                               |
 | `public/`                      | Brand files: logos, favicons, social preview                                                                                                                                                                            |
 | `.github/workflows/pages.yaml` | Lint, build and deploy to GitHub Pages                                                                                                                                                                                  |
 
-## Add a documentation page
+## Documentation pages
 
-1. Create a Markdown file under `src/content/docs/docs/`, in the section folder that fits:
-   `getting-started`, `user-guides`, `administration`, `concepts`, `reference` or `project`.
-   Example: `src/content/docs/docs/user-guides/my-page.md` is served at `/docs/user-guides/my-page/`.
-2. Start it with front matter:
+The docs live in the kweights code repository, in `docs/`, so a code change and its docs change
+land in the same commit. `scripts/sync-docs.mjs` copies them into `src/content/docs/docs/` and
+undoes three rules that make them render on GitHub:
 
-   ```markdown
-   ---
-   title: My page
-   description: One sentence about the page.
-   ---
-   ```
+| In `kweights/docs/`                            | On the site                          |
+| ---------------------------------------------- | ------------------------------------ |
+| `README.md`                                    | `index.md` (the docs overview)       |
+| Relative links: `../concepts/security.md#a`    | Routes: `/docs/concepts/security/#a` |
+| GitHub alerts: `> [!NOTE]`, then `> **Title**` | Asides: `:::note[Title]`             |
 
-3. Add its slug (`docs/user-guides/my-page`) to `src/sidebar.mjs`.
-4. Run `npm run lint` and `npm run build`.
+`docs/design/`, `docs/images/` and `docs/development.md` are not published.
 
-Mark anything that does not exist yet as planned, with a `:::caution[Planned for v0.3]` aside
-or a `sidebar.badge`. Write plain, short sentences, with real file names and commands.
+- Do not edit `src/content/docs/docs/`: change the page in the code repository instead.
+- `npm run dev` and `npm run build` sync first. The source is `$KWEIGHTS_REPO`, or `../kweights`
+  next to this repository. Without either, the committed copy is used. CI uses the committed
+  copy while the code repository is private, so run `npm run sync-docs` and commit the result
+  after a docs change there.
+- `node scripts/sync-docs.mjs --check` fails when the committed copy is out of date.
+- A new page needs its slug in `src/sidebar.mjs`: `docs/<folder>/<file name without .md>`.
 
-## Where the content comes from
+## Where the other content comes from
 
-The docs follow the main repository: `README.md`, `docs/installation.md`,
-`docs/configuration.md` and `docs/design/kweight-crd.md`. When those change, update the
-matching pages here. The demo's file lists in `src/data/demo-models.json` are real Hugging Face
-file lists, ticked by the backend's `default_selection()`.
+The demo's file lists in `src/data/demo-models.json` are real Hugging Face file lists, ticked by
+the backend's `default_selection()`.
 
 The brand files in `public/` and `src/assets/` are copies from `brand/` in the main repository.
 `src/components/Logo.astro` and `src/components/ShipAnimation.astro` inline paths and keyframes

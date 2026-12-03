@@ -1,6 +1,7 @@
 // The documentation sidebar, laid out like Kubeflow's docs:
 // overview, getting started, user guides, administration, concepts, reference, project.
-// To add a page: create the Markdown file under src/content/docs/docs/ and add its slug here.
+// The pages come from docs/ in the kweights code repository (scripts/sync-docs.mjs).
+// A new page there needs its slug here: docs/<folder>/<file name without .md>.
 export const sidebar = [
   { label: "Overview", slug: "docs" },
   {
