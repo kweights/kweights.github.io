@@ -1,0 +1,48 @@
+---
+// One demo video from public/media: WebM first, MP4 as fallback, a poster, no sound.
+// Nothing loads until the video is played (preload="none"); src/scripts/video.ts plays
+// videos marked autoplay while they are on screen.
+interface Props {
+  /** Base name in public/media: <name>.webm, <name>.mp4, <name>.jpg */
+  name: string;
+  /** What the video shows, for screen readers. */
+  label: string;
+  width: number;
+  height: number;
+  autoplay?: boolean;
+  webm?: boolean;
+}
+const { name, label, width, height, autoplay = true, webm = true } = Astro.props;
+const base = `/media/${name}`;
+---
+
+<video
+  class="demo-video"
+  controls
+  muted
+  loop={autoplay}
+  playsinline
+  preload="none"
+  poster={`${base}.jpg`}
+  width={width}
+  height={height}
+  aria-label={label}
+  data-autoplay={autoplay ? "" : undefined}
+>
+  {webm && <source src={`${base}.webm`} type="video/webm" />}
+  <source src={`${base}.mp4`} type="video/mp4" />
+  <p>
+    Your browser cannot play this video. <a href={`${base}.mp4`}>Download the MP4</a>.
+  </p>
+</video>
+
+<style>
+  .demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: #0a111c;
+  }
+</style>

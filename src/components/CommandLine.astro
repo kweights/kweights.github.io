@@ -1,0 +1,206 @@
+---
+// The operator from the command line: two terminal recordings (S3 and PVC) with their KWeights.
+// The YAML is the file applied in each recording.
+import SectionHead from "./SectionHead.astro";
+import DemoVideo from "./DemoVideo.astro";
+
+const tabs = [
+  {
+    key: "s3",
+    label: "Into S3",
+    video: "cli-s3",
+    videoLabel:
+      "Terminal: oc apply a KWeight that targets the S3 connection test-s3, the import Job runs, the KWeight turns Ready, its status shows the deploy values, and oc get kw lists S3 and PVC imports.",
+    yaml: `apiVersion: kweights.github.io/v1alpha1
+kind: KWeight
+metadata:
+  name: qwen3-s3
+spec:
+  source:
+    huggingFace:
+      repo: Qwen/Qwen3-0.6B
+  target:
+    s3:
+      connection: test-s3
+      path: qwen3-0.6b-cli`,
+    result:
+      "When it is Ready, status.deploy holds connection test-s3 and path qwen3-0.6b-cli: the two values for Deploy model.",
+  },
+  {
+    key: "pvc",
+    label: "Into a PVC",
+    video: "cli-pvc",
+    videoLabel:
+      "Terminal: oc apply a KWeight that targets the PVC demo-models, the import Job runs, the KWeight turns Ready, its status shows the deploy values, and the PVC gets the dashboard's model storage annotations.",
+    yaml: `apiVersion: kweights.github.io/v1alpha1
+kind: KWeight
+metadata:
+  name: qwen3-cli
+spec:
+  source:
+    huggingFace:
+      repo: Qwen/Qwen3-0.6B
+  target:
+    pvc:
+      claimName: demo-models
+      path: qwen3-0.6b`,
+    result:
+      "When it is Ready, status.deploy holds cluster storage demo-models and path qwen3-0.6b. kweights also marks the PVC as model storage for the dashboard.",
+  },
+];
+---
+
+<section class="section" id="cli" aria-labelledby="cli-title">
+  <div class="wrap">
+    <SectionHead id="cli-title" number="06" eyebrow="Command line" title="Or apply a KWeight.">
+      <p>
+        With the operator on, every import is a <code>KWeight</code> in the project. The operator
+        runs it as a Job in that project. <code>oc get kweights</code> lists them. The status gives
+        the values for <strong>Deploy model</strong>. Recorded on OpenShift AI 3.5, no sound.
+      </p>
+    </SectionHead>
+
+    <div data-cli>
+      <div class="tabs js-only" role="tablist" aria-label="Target">
+        {tabs.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cli-tab-${t.key}`}
+            aria-controls={`cli-panel-${t.key}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div class="panel" id={`cli-panel-${t.key}`} data-cli-panel>
+          <h3 class="no-js-only">{t.label}</h3>
+          <div class="grid">
+            <DemoVideo name={t.video} label={t.videoLabel} width={1280} height={720} />
+            <div class="side">
+              <p class="file">
+                <code>{t.yaml.match(/name: (\S+)/)?.[1]}.yaml</code>
+              </p>
+              <pre><code>{t.yaml}</code></pre>
+              <p class="result">{t.result}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+      <p class="foot">
+        The <a href="/docs/concepts/kweight-resource/">KWeight page</a> lists every field.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-cli]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-cli-panel]")];
+    panels.forEach((p, i) => {
+      p.setAttribute("role", "tabpanel");
+      p.setAttribute("aria-labelledby", tabs[i]!.id);
+    });
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === index));
+        t.tabIndex = i === index ? 0 : -1;
+        panels[i]!.hidden = i !== index;
+      });
+      if (focus) tabs[index]!.focus();
+      document.dispatchEvent(new Event("kw-videos"));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i, false));
+      t.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        if (e.key === "ArrowRight") select((i + 1) % n, true);
+        else if (e.key === "ArrowLeft") select((i - 1 + n) % n, true);
+        else if (e.key === "Home") select(0, true);
+        else if (e.key === "End") select(n - 1, true);
+        else return;
+        e.preventDefault();
+      });
+    });
+    select(0, false);
+  }
+</script>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+  }
+
+  .tabs button {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .tabs button[aria-selected="true"] {
+    color: var(--text);
+    border-bottom-color: var(--amber);
+  }
+
+  .panel + .panel {
+    margin-top: 2.5rem;
+  }
+
+  :global(.js) .panel + .panel {
+    margin-top: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .file {
+    margin: 0 0 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  pre {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid #26384f;
+    background: #0a111c;
+    color: #d7e2ee;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .result {
+    margin: 0.9rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .foot {
+    margin: 1.25rem 0 0;
+  }
+</style>
