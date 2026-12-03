@@ -15,12 +15,12 @@ const steps = [
 ];
 
 const provenance = `{
-  <span class="mk-k">"repo_id"</span>: <span class="mk-s">"meta-llama/Llama-3.1-8B-Instruct"</span>,
+  <span class="mk-k">"repo_id"</span>: <span class="mk-s">"openai/gpt-oss-20b"</span>,
   <span class="mk-k">"revision"</span>: <span class="mk-s">"main"</span>,
   <span class="mk-k">"imported_by"</span>: <span class="mk-s">"alice"</span>,
   <span class="mk-k">"imported_at"</span>: <span class="mk-s">"2026-12-03T09:41:12Z"</span>,
   <span class="mk-k">"files"</span>: 13,
-  <span class="mk-k">"bytes"</span>: 16069779031
+  <span class="mk-k">"bytes"</span>: 13789263104
 }`;
 ---
 
@@ -59,18 +59,19 @@ const provenance = `{
       <div class="mk-form">
         <div class="mk-row">
           <span class="mk-label">Hugging Face model</span>
-          <span class="mk-field">meta-llama/Llama-3.1-8B-Instruct</span>
+          <span class="mk-field">openai/gpt-oss-20b</span>
         </div>
         <div class="mk-row">
           <span class="mk-label">Hugging Face token</span>
-          <span class="mk-field">••••••••••••••••••••</span>
-          <span class="mk-help">Kept in server memory for this import only; never saved.</span>
+          <span class="mk-field is-empty">optional</span>
+          <span class="mk-help">
+            For gated and private models. Never written to a notebook or to the web app's disk.
+          </span>
         </div>
         <div class="mk-labels">
           <span class="mk-pill">text-generation</span>
-          <span class="mk-pill is-amber">Gated</span>
-          <span class="mk-pill">Licence: llama3.1</span>
-          <span class="mk-pill is-ok">You have access to this gated model.</span>
+          <span class="mk-pill is-ok">Open</span>
+          <span class="mk-pill">Licence: apache-2.0</span>
         </div>
       </div>
     </MockWindow>
@@ -88,41 +89,42 @@ const provenance = `{
       <ul class="mk-files">
         <li>
           <span class="name">config.json</span>
-          <span>855 B</span>
+          <span>1.8 KB</span>
         </li>
         <li>
-          <span class="name">model-00001-of-00004.safetensors</span>
-          <span>4.98 GB</span>
+          <span class="name">model-00000-of-00002.safetensors</span>
+          <span>4.79 GB</span>
         </li>
         <li>
-          <span class="name">model-00002-of-00004.safetensors</span>
-          <span>5.00 GB</span>
+          <span class="name">model-00001-of-00002.safetensors</span>
+          <span>4.80 GB</span>
         </li>
         <li>
-          <span class="name">model-00003-of-00004.safetensors</span>
-          <span>4.92 GB</span>
+          <span class="name">model-00002-of-00002.safetensors</span>
+          <span>4.17 GB</span>
         </li>
         <li>
-          <span class="name">model-00004-of-00004.safetensors</span>
-          <span>1.17 GB</span>
-        </li>
-        <li>
-          <span class="name">tokenizer.json, + 7 small files</span>
-          <span>9.2 MB</span>
+          <span class="name">tokenizer.json, + 8 small files</span>
+          <span>27.9 MB</span>
         </li>
         <li class="is-off">
-          <span class="name">original/consolidated.00.pth</span>
-          <span>16.06 GB</span>
+          <span class="name">original/model.safetensors</span>
+          <span>13.76 GB</span>
           <span class="why">not ticked: original/ checkpoint</span>
+        </li>
+        <li class="is-off">
+          <span class="name">metal/model.bin</span>
+          <span>13.75 GB</span>
+          <span class="why">not ticked: Apple Metal copy (.safetensors exists)</span>
         </li>
       </ul>
       <div class="mk-total">
-        <span>13 of 17 files</span>
-        <span>16.07 GB</span>
+        <span>13 of 18 files</span>
+        <span>13.79 GB</span>
       </div>
     </MockWindow>
     <p class="mk-note is-gain">
-      <strong>Half the download.</strong>
+      <strong>A third of the download.</strong>
       Duplicate <code>.bin</code> weights, <code>original/</code>, ONNX, TensorFlow and Flax files
       are left out. In a GGUF repository one quantization is ticked (Q4_K_M first) plus helper files
       such as <code>mmproj-*</code>, and the folder name ends with the quantization.
@@ -134,8 +136,8 @@ const provenance = `{
     <MockWindow kind="app" title="kweights › Activity">
       <div class="mk-form">
         <div>
-          <strong>meta-llama/Llama-3.1-8B-Instruct</strong>
-          <div class="mk-help">team-llm · my-s3 · llama-3.1-8b-instruct/ · by alice</div>
+          <strong>openai/gpt-oss-20b</strong>
+          <div class="mk-help">team-llm · my-s3 · gpt-oss-20b/ · by alice</div>
         </div>
         <div>
           <span class="mk-pill">running</span>
@@ -143,7 +145,7 @@ const provenance = `{
             <i style="width: 62%"></i>
           </div>
           <div class="mk-help">
-            9.97 of 16.07 GB · 6 of 13 files · Uploading model-00003-of-00004.safetensors (41%)
+            8.49 of 13.79 GB · 7 of 13 files · Uploading model-00001-of-00002.safetensors (77%)
           </div>
         </div>
         <div class="mk-buttons">
@@ -165,12 +167,12 @@ const provenance = `{
       <ul class="mk-checks">
         <li>config.json readable</li>
         <li>weight files present, none empty</li>
-        <li>4 of 4 shards in the index present</li>
+        <li>3 of 3 shards in the index present</li>
         <li>safetensors files exactly as long as their headers say</li>
         <li>tokenizer files present</li>
       </ul>
       <p class="mk-help" style="margin: 0.8rem 0 0.3rem">
-        llama-3.1-8b-instruct/.kweights.json
+        gpt-oss-20b/.kweights.json
       </p>
       <div class="mk-input">
         <pre class="mk-code" set:html={provenance} />
@@ -185,7 +187,7 @@ const provenance = `{
 
   <div slot="step-5">
     <p class="mk-lead">The Models page lists every folder in the bucket, with its check result.</p>
-    <MockWindow kind="app" title="kweights › Models › llama-3.1-8b-instruct">
+    <MockWindow kind="app" title="kweights › Models › gpt-oss-20b">
       <strong>Deploy in OpenShift AI</strong>
       <p class="mk-help">In the project, choose Deploy model, then this connection and path.</p>
       <dl class="mk-kv">
@@ -194,7 +196,7 @@ const provenance = `{
         <dt>Connection</dt>
         <dd>my-s3</dd>
         <dt>Path</dt>
-        <dd>llama-3.1-8b-instruct</dd>
+        <dd>gpt-oss-20b</dd>
       </dl>
     </MockWindow>
     <p class="mk-note is-gain">

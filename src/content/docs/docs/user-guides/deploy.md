@@ -50,7 +50,7 @@ With the operator, each import is a [KWeight](/docs/concepts/kweight-resource/).
 in its `status.deploy`:
 
 ```bash
-oc get kw qwen3-8b -n team-a -o jsonpath='{.status.deploy}'
+oc get kw qwen-27b-gguf -n team-a -o jsonpath='{.status.deploy}'
 ```
 
 For an S3 target it holds `connection` and `path`. For a PVC it holds `clusterStorage` (the

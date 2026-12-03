@@ -23,11 +23,12 @@ If the project picker is empty, you have no project where you may import. Ask a 
 
 ## 2. Look up the model
 
-1. On the **Import** page, type `Qwen/Qwen2.5-0.5B-Instruct` in **Hugging Face model**.
+1. On the **Import** page, type `Qwen/Qwen3-0.6B` in **Hugging Face model**.
 2. Choose **Look up**.
 
 kweights reads the model card. It shows the parameters, the download size, and the files.
-The files a model server needs are ticked.
+The files a model server needs are ticked: 9 of 10 files, 1.5 GB. Only `.gitattributes` is left
+out.
 
 ## 3. Choose the target
 
@@ -35,7 +36,7 @@ The files a model server needs are ticked.
 2. With the operator, **Store in** offers **S3 connection** or **PVC**. Without it, kweights
    stores models in S3 connections only.
 3. Pick the **S3 connection** or the **PVC**.
-4. Keep the suggested folder, `qwen2.5-0.5b-instruct`, or type another one.
+4. Keep the suggested folder, `qwen3-0.6b`, or type another one.
 5. Choose **Import into** _your connection_ (or _PVC_).
 
 The **Activity** page opens and shows the job.

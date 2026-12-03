@@ -19,11 +19,11 @@ One Kubernetes resource describes one model import:
 "put these Hugging Face files, verified, at this place in this project".
 
 ```bash
-oc apply -f qwen3.yaml
+oc apply -f qwen-27b-gguf.yaml
 oc get kweights -n team-a
-NAME       REPO                      TARGET                 FORMAT        SIZE    PHASE     AGE
-qwen3-8b   Qwen/Qwen3-8B-GGUF        s3:my-s3/qwen3-8b      gguf          4.7Gi   Ready     12m
-llama-3b   meta-llama/Llama-3.2-3B   pvc:models/llama-3b    safetensors   6.0Gi   Copying   2m
+NAME            REPO                       TARGET                          FORMAT        SIZE       PHASE     AGE
+qwen-27b-gguf   unsloth/Qwen3.8-27B-GGUF   s3:my-s3/qwen-27b-gguf          gguf          15.4Gi     Ready     12m
+glm-flash       zai-org/GLM-5.3-Flash      pvc:glm-models/glm-5.3-flash    safetensors   305.8Gi    Copying   2m
 ```
 
 The short name is `kw`: `oc get kw`. The web UI creates KWeights too.
@@ -43,12 +43,12 @@ KWeights, viewers may read them. See [installation](/docs/getting-started/instal
 apiVersion: kweights.github.io/v1alpha1
 kind: KWeight
 metadata:
-  name: qwen3-8b
+  name: qwen-27b-gguf
   namespace: team-a # the data science project
 spec:
   source:
     huggingFace:
-      repo: Qwen/Qwen3-8B-GGUF
+      repo: unsloth/Qwen3.8-27B-GGUF
       revision: main # branch, tag or commit; the commit is pinned in status
       quantization: Q4_K_M # GGUF only; default: one quantization chosen for you
       include: [] # optional globs; empty = the default selection
@@ -59,10 +59,10 @@ spec:
   target: # exactly one of s3 or pvc
     s3:
       connection: my-s3 # an OpenShift AI S3 connection (Secret) in this namespace
-      path: qwen3-8b # up to 4 levels
+      path: qwen-27b-gguf # up to 4 levels
     # pvc:
     #   claimName: models          # an existing PVC in this namespace; one model per PVC
-    #   path: qwen3-8b
+    #   path: qwen-27b-gguf
     #   markAsModelStorage: true   # set the dashboard annotations (default true)
   verify: true # run the completeness check (default true)
   deletionPolicy: Retain # Retain (default) or Delete: delete the files with the KWeight
@@ -80,19 +80,19 @@ status:
     Ready # Pending, Downloading, Copying, Verifying, Ready, Failed,
     # Suspended, Deleting
   message: Imported and verified
-  resolvedRevision: a1b2c3d4... # the commit that was imported
+  resolvedRevision: 4af51b3542f7... # the commit that was imported
   format: gguf
   quantization: Q4_K_M
   files: { total: 3, done: 3 }
-  bytes: { total: 5046586572, done: 5046586572 }
+  bytes: { total: 16564270449, done: 16564270449 }
   check: { status: OK, issues: [] } # OK, WARN or FAIL
-  target: s3:my-s3/qwen3-8b
-  size: 4.7Gi
-  storageUri: s3://models-bucket/qwen3-8b # or pvc://models/qwen3-8b
+  target: s3:my-s3/qwen-27b-gguf
+  size: 15.4Gi
+  storageUri: s3://models-bucket/qwen-27b-gguf # or pvc://models/qwen-27b-gguf
   deploy: # what to pick in the dashboard's Deploy dialog
     connection: my-s3 # or clusterStorage: models
-    path: qwen3-8b
-  jobName: qwen3-8b-import
+    path: qwen-27b-gguf
+  jobName: qwen-27b-gguf-import
   conditions: # Ready, TargetAvailable, Conflict
     - type: Ready
       status: "True"
@@ -126,18 +126,18 @@ KWeight ──► operator ──► Job in the same namespace ──► importe
 
 ```bash
 # Follow an import
-oc get kw qwen3-8b -n team-a -w
-oc describe kw qwen3-8b -n team-a
+oc get kw qwen-27b-gguf -n team-a -w
+oc describe kw qwen-27b-gguf -n team-a
 
 # Stop it, and start it again later
-oc patch kw qwen3-8b -n team-a --type merge -p '{"spec":{"suspend":true}}'
-oc patch kw qwen3-8b -n team-a --type merge -p '{"spec":{"suspend":false}}'
+oc patch kw qwen-27b-gguf -n team-a --type merge -p '{"spec":{"suspend":true}}'
+oc patch kw qwen-27b-gguf -n team-a --type merge -p '{"spec":{"suspend":false}}'
 
 # Retry a failed import (any new value works)
-oc annotate kw qwen3-8b -n team-a kweights.github.io/retry="$(date +%s)" --overwrite
+oc annotate kw qwen-27b-gguf -n team-a kweights.github.io/retry="$(date +%s)" --overwrite
 
 # Remove the KWeight; with deletionPolicy Retain the files stay
-oc delete kw qwen3-8b -n team-a
+oc delete kw qwen-27b-gguf -n team-a
 ```
 
 With `deletionPolicy: Delete`, a Job `<name>-delete` removes the folder before the KWeight goes

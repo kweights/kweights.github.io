@@ -88,7 +88,7 @@ export function indexShards(model: DemoModel, index: string): string[] {
   const ext = index.startsWith("model.safetensors") ? ".safetensors" : ".bin";
   return model.files
     .map((f) => f.p)
-    .filter((p) => !p.includes("/") && /-\d{5}-of-\d{5}\./.test(p) && p.endsWith(ext));
+    .filter((p) => !p.includes("/") && /-\d{5,6}-of-\d{5,6}\./.test(p) && p.endsWith(ext));
 }
 
 /** folder: relative path -> size, for the files in the bucket folder. */

@@ -12,7 +12,7 @@ projects:
 
 ## Look up the model
 
-Type a repository id such as `Qwen/Qwen2.5-0.5B-Instruct`, or paste a link from huggingface.co.
+Type a repository id such as `Qwen/Qwen3.8-27B`, or paste a link from huggingface.co.
 A link may name a branch, tag or commit (`…/tree/<revision>`); kweights imports that revision.
 Choose **Look up**.
 
@@ -44,10 +44,13 @@ kweights ticks one, in this order of preference:
 
 To import another quantization, untick the ticked one and tick yours.
 The suggested folder name ends with the quantization, for example
-`qwen2.5-7b-instruct-gguf-q4_k_m`, so two quantizations never share a folder.
+`qwen3.8-27b-gguf-q4_k_m` for `unsloth/Qwen3.8-27B-GGUF`, so two quantizations never share a
+folder.
 
 Vision projectors (`mmproj-*`) and draft heads (`mtp-*`) are helper files, not separate models.
-Tick them when the runtime needs them.
+Tick them when the runtime needs them. For example, `unsloth/Qwen3.8-27B-GGUF` holds 26
+quantizations (480 GB in all), two vision projectors and an MTP draft head. kweights ticks
+`Qwen3.8-27B-UD-Q4_K_M.gguf` (16.6 GB), `README.md` and `config.json`.
 
 If you tick more than one quantization, kweights warns you: they would share one folder,
 and the GGUF runtime then needs `MODEL_FILE` to pick one.

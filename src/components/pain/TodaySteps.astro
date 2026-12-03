@@ -1,6 +1,6 @@
 ---
 // "Today": what users do by hand to get a Hugging Face model served in OpenShift AI.
-// The snippets are realistic but shortened. Sizes are those of meta-llama/Llama-3.1-8B-Instruct.
+// The snippets are realistic but shortened. Sizes are those of openai/gpt-oss-20b (Hugging Face API).
 import "../../styles/mock.css";
 import Stepper from "../Stepper.astro";
 import MockWindow from "./MockWindow.astro";
@@ -25,11 +25,11 @@ Successfully installed boto3 botocore hf-xet huggingface_hub jmespath s3transfer
 const download = `<span class="mk-k">from</span> huggingface_hub <span class="mk-k">import</span> snapshot_download
 
 HF_TOKEN = <span class="mk-s">"hf_kQ3...pasted...Zt"</span>   <span class="mk-c"># now saved in the .ipynb</span>
-snapshot_download(<span class="mk-s">"meta-llama/Llama-3.1-8B-Instruct"</span>,
-                  local_dir=<span class="mk-s">"llama"</span>, token=HF_TOKEN)`;
+snapshot_download(<span class="mk-s">"openai/gpt-oss-20b"</span>,
+                  local_dir=<span class="mk-s">"gpt-oss"</span>, token=HF_TOKEN)`;
 
-const downloadOut = `Fetching 17 files:  71%|███████   | 12/17
-consolidated.00.pth:  38%|███▊      | 6.10G/16.1G
+const downloadOut = `Fetching 18 files:  61%|██████    | 11/18
+metal/model.bin:  41%|████      | 5.64G/13.8G
 <span class="mk-err">OSError: [Errno 28] No space left on device</span>`;
 
 const upload = `<span class="mk-k">import</span> boto3, os
@@ -40,34 +40,33 @@ s3 = boto3.client(<span class="mk-s">"s3"</span>, endpoint_url=<span class="mk-s
     aws_secret_access_key=<span class="mk-s">"9fQ...copied..."</span>,
     config=Config(s3={<span class="mk-s">"addressing_style"</span>: <span class="mk-s">"path"</span>}), verify=<span class="mk-k">False</span>)
 
-<span class="mk-k">for</span> name <span class="mk-k">in</span> os.listdir(<span class="mk-s">"llama"</span>):
-    s3.upload_file(<span class="mk-s">f"llama/{name}"</span>, <span class="mk-s">"models"</span>, <span class="mk-s">f"llama-3.1-8b/{name}"</span>)`;
+<span class="mk-k">for</span> name <span class="mk-k">in</span> os.listdir(<span class="mk-s">"gpt-oss"</span>):
+    s3.upload_file(<span class="mk-s">f"gpt-oss/{name}"</span>, <span class="mk-s">"models"</span>, <span class="mk-s">f"gpt-oss-20b/{name}"</span>)`;
 
 const uploadOut = `<span class="mk-warn">Kernel Restarting</span>
 The kernel appears to have died. It will restart automatically.`;
 
 const ls = `<span class="mk-c">$</span> aws s3 ls s3://models/ --endpoint-url https://s3.openshift-storage.svc
+                           PRE gpt-oss-20b/
                            PRE granite-test/
-                           PRE llama-3.1-8b/
                            PRE llama3-8b-instruct/
                            PRE mistral-7b-old/
                            PRE qwen/
-<span class="mk-c">$</span> aws s3 ls s3://models/llama-3.1-8b/ ...
-2026-12-01 14:02         855 config.json
-2026-12-01 14:02         184 generation_config.json
-2026-12-01 14:09  4976698672 model-00001-of-00004.safetensors
-2026-12-01 14:16  4999802720 model-00002-of-00004.safetensors
-2026-12-01 14:31       23950 model.safetensors.index.json
-<span class="mk-c"># shard 3? shard 4? tokenizer? who copied mistral-7b-old, and is it complete?</span>`;
+<span class="mk-c">$</span> aws s3 ls s3://models/gpt-oss-20b/ ...
+2026-12-01 14:02        1806 config.json
+2026-12-01 14:02         177 generation_config.json
+2026-12-01 14:09  4792272488 model-00000-of-00002.safetensors
+2026-12-01 14:31       36355 model.safetensors.index.json
+<span class="mk-c"># shard 1? shard 2? tokenizer? who copied mistral-7b-old, and is it complete?</span>`;
 
 const crash = `<span class="mk-c">$</span> oc get pods -n team-llm
 NAME                                  READY   STATUS             RESTARTS
-llama-predictor-6d9f7c8b5-x2kq7       0/1     <span class="mk-err">CrashLoopBackOff</span>   4
+gpt-oss-predictor-6d9f7c8b5-x2kq7     0/1     <span class="mk-err">CrashLoopBackOff</span>   4
 
-<span class="mk-c">$</span> oc logs llama-predictor-6d9f7c8b5-x2kq7
+<span class="mk-c">$</span> oc logs gpt-oss-predictor-6d9f7c8b5-x2kq7
 INFO  Starting to load model /mnt/models...
 <span class="mk-err">ERROR</span> Engine core initialization failed
-<span class="mk-err">FileNotFoundError:</span> /mnt/models/model-00003-of-00004.safetensors
+<span class="mk-err">FileNotFoundError:</span> /mnt/models/model-00001-of-00002.safetensors
       listed in model.safetensors.index.json, not found`;
 ---
 
@@ -81,7 +80,7 @@ INFO  Starting to load model /mnt/models...
       <div class="mk-form">
         <div class="mk-row">
           <span class="mk-label">Name</span>
-          <span class="mk-field">download-llama</span>
+          <span class="mk-field">download-gpt-oss</span>
         </div>
         <div class="mk-row">
           <span class="mk-label">Workbench image</span>
@@ -109,7 +108,7 @@ INFO  Starting to load model /mnt/models...
 
   <div slot="step-1">
     <p class="mk-lead">Open a terminal in the workbench and install the download and S3 tools.</p>
-    <MockWindow kind="terminal" title="Terminal: download-llama">
+    <MockWindow kind="terminal" title="Terminal: download-gpt-oss">
       <pre class="mk-code" set:html={pip} />
     </MockWindow>
     <p class="mk-note">
@@ -120,8 +119,8 @@ INFO  Starting to load model /mnt/models...
 
   <div slot="step-2">
     <p class="mk-lead">
-      The model is gated, so a Hugging Face token goes into the notebook. Then the download fills
-      the volume.
+      A Hugging Face token goes into the notebook: gated and private models need one, and it raises
+      the rate limit. Then the download fills the volume.
     </p>
     <MockWindow kind="notebook" title="download.ipynb">
       <div class="mk-cell">
@@ -138,9 +137,10 @@ INFO  Starting to load model /mnt/models...
       </div>
     </MockWindow>
     <p class="mk-note">
-      <strong>The whole repository: 32.1 GB on a 20 GiB volume.</strong>
-      <code>snapshot_download</code> also fetches <code>original/</code>, a second 16.1 GB copy of
-      the weights that vLLM does not need. The token is now in the notebook file, and maybe in Git.
+      <strong>The whole repository: 41.3 GB on a 20 GiB volume.</strong>
+      <code>snapshot_download</code> also fetches <code>original/</code> and <code>metal/</code>:
+      two more 13.8 GB copies of the weights that vLLM does not need. The token is now in the
+      notebook file, and maybe in Git.
     </p>
   </div>
 
@@ -185,9 +185,7 @@ INFO  Starting to load model /mnt/models...
         </div>
         <div class="mk-row">
           <span class="mk-label">Path</span>
-          <span class="mk-field is-warn is-empty">
-            llama-3.1-8b? Llama-3.1-8B-Instruct? models/llama?
-          </span>
+          <span class="mk-field is-warn is-empty">gpt-oss-20b? gpt-oss? models/gpt-oss?</span>
           <span class="mk-help">Enter a path to a model or folder.</span>
         </div>
       </div>

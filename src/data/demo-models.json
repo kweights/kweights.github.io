@@ -1,362 +1,382 @@
 {
-  "_comment": "Real Hugging Face file lists (sizes in bytes). 'on' = ticked by kweights' default_selection() in backend/kweights/hf.py; 'why' = reason a file is not ticked.",
+  "_comment": "Real Hugging Face file lists (sizes in bytes), read on 2026-12-03. 'on' = ticked by kweights' default_selection() in backend/kweights/hf.py; 'why' = reason a file is not ticked.",
   "models": [
     {
-      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "repo": "Qwen/Qwen3.8-27B",
       "label": "Sharded safetensors",
-      "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
       "gated": false,
       "gguf": false,
-      "prefix": "qwen2.5-7b-instruct",
-      "prefix_base": "qwen2.5-7b-instruct",
+      "prefix": "qwen3.8-27b",
+      "prefix_base": "qwen3.8-27b",
       "files": [
+        { "p": ".gitattributes", "s": 1570, "on": false, "q": null, "why": "hidden file" },
+        { "p": "LICENSE", "s": 11544, "on": true, "q": null, "why": null },
+        { "p": "README.md", "s": 65056, "on": true, "q": null, "why": null },
+        { "p": "chat_template.jinja", "s": 9004, "on": true, "q": null, "why": null },
+        { "p": "config.json", "s": 4312, "on": true, "q": null, "why": null },
+        { "p": "crc32.txt", "s": 238, "on": true, "q": null, "why": null },
+        { "p": "generation_config.json", "s": 202, "on": true, "q": null, "why": null },
+        { "p": "merges.txt", "s": 3353259, "on": true, "q": null, "why": null },
         {
-          "p": ".gitattributes",
-          "s": 1519,
-          "on": false,
-          "q": null,
-          "why": "hidden file"
-        },
-        {
-          "p": "LICENSE",
-          "s": 11343,
+          "p": "model-00001-of-00018.safetensors",
+          "s": 3966730552,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "README.md",
-          "s": 6240,
+          "p": "model-00002-of-00018.safetensors",
+          "s": 3043080328,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "config.json",
-          "s": 663,
+          "p": "model-00003-of-00018.safetensors",
+          "s": 2542796952,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "generation_config.json",
-          "s": 243,
+          "p": "model-00004-of-00018.safetensors",
+          "s": 3988973152,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "merges.txt",
-          "s": 1671839,
+          "p": "model-00005-of-00018.safetensors",
+          "s": 2099339864,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model-00001-of-00004.safetensors",
-          "s": 3945441440,
+          "p": "model-00006-of-00018.safetensors",
+          "s": 3979553696,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model-00002-of-00004.safetensors",
-          "s": 3864726352,
+          "p": "model-00007-of-00018.safetensors",
+          "s": 2108759344,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model-00003-of-00004.safetensors",
-          "s": 3864726424,
+          "p": "model-00008-of-00018.safetensors",
+          "s": 3979553696,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model-00004-of-00004.safetensors",
-          "s": 3556377672,
+          "p": "model-00009-of-00018.safetensors",
+          "s": 2108759344,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model.safetensors.index.json",
-          "s": 27752,
+          "p": "model-00010-of-00018.safetensors",
+          "s": 3979553696,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "tokenizer.json",
-          "s": 7031645,
+          "p": "model-00011-of-00018.safetensors",
+          "s": 2108759344,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "tokenizer_config.json",
-          "s": 7305,
+          "p": "model-00012-of-00018.safetensors",
+          "s": 3979553696,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "vocab.json",
-          "s": 2776833,
+          "p": "model-00013-of-00018.safetensors",
+          "s": 2108759344,
           "on": true,
           "q": null,
           "why": null
-        }
+        },
+        {
+          "p": "model-00014-of-00018.safetensors",
+          "s": 3979553696,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00015-of-00018.safetensors",
+          "s": 2108759344,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00016-of-00018.safetensors",
+          "s": 3979564040,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00017-of-00018.safetensors",
+          "s": 2108759344,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00018-of-00018.safetensors",
+          "s": 3392197344,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        { "p": "model.safetensors.index.json", "s": 112216, "on": true, "q": null, "why": null },
+        { "p": "preprocessor_config.json", "s": 390, "on": true, "q": null, "why": null },
+        { "p": "tokenizer.json", "s": 12809320, "on": true, "q": null, "why": null },
+        { "p": "tokenizer_config.json", "s": 9984, "on": true, "q": null, "why": null },
+        { "p": "video_preprocessor_config.json", "s": 385, "on": true, "q": null, "why": null },
+        { "p": "vocab.json", "s": 6722759, "on": true, "q": null, "why": null }
       ]
     },
     {
-      "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
-      "label": "GGUF, 24 quantizations",
-      "sha": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "label": "GGUF, 26 quantizations, mmproj, MTP",
+      "sha": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
       "gated": false,
       "gguf": true,
-      "prefix": "qwen2.5-7b-instruct-gguf-q4_k_m",
-      "prefix_base": "qwen2.5-7b-instruct-gguf",
+      "prefix": "qwen3.8-27b-gguf-q4_k_m",
+      "prefix_base": "qwen3.8-27b-gguf",
       "files": [
+        { "p": ".gitattributes", "s": 4238, "on": false, "q": null, "why": "hidden file" },
         {
-          "p": ".gitattributes",
-          "s": 3209,
+          "p": "BF16/Qwen3.8-27B-BF16-00001-of-00002.gguf",
+          "s": 49986159616,
+          "on": false,
+          "q": "bf16",
+          "why": "other quantization"
+        },
+        {
+          "p": "BF16/Qwen3.8-27B-BF16-00002-of-00002.gguf",
+          "s": 4671576000,
+          "on": false,
+          "q": "bf16",
+          "why": "other quantization"
+        },
+        {
+          "p": "MTP/mtp-Qwen3.8-27B-Q4_0.gguf",
+          "s": 1369590656,
           "on": false,
           "q": null,
-          "why": "hidden file"
+          "why": "MTP draft head (helper)"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-IQ2_M.gguf",
-          "s": 2780342976,
-          "on": false,
-          "q": "iq2_m",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-IQ3_M.gguf",
-          "s": 3574012608,
-          "on": false,
-          "q": "iq3_m",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-IQ3_XS.gguf",
-          "s": 3346256576,
-          "on": false,
-          "q": "iq3_xs",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-IQ4_XS.gguf",
-          "s": 4218473152,
-          "on": false,
-          "q": "iq4_xs",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q2_K.gguf",
-          "s": 3015940800,
-          "on": false,
-          "q": "q2_k",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q2_K_L.gguf",
-          "s": 3548164800,
-          "on": false,
-          "q": "q2_k_l",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q3_K_L.gguf",
-          "s": 4088459968,
-          "on": false,
-          "q": "q3_k_l",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q3_K_M.gguf",
-          "s": 3808391872,
-          "on": false,
-          "q": "q3_k_m",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q3_K_S.gguf",
-          "s": 3492369088,
-          "on": false,
-          "q": "q3_k_s",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q3_K_XL.gguf",
-          "s": 4565332672,
-          "on": false,
-          "q": "q3_k_xl",
-          "why": "other quantization"
-        },
-        {
-          "p": "Qwen2.5-7B-Instruct-Q4_0.gguf",
-          "s": 4444121792,
+          "p": "Qwen3.8-27B-Q4_0.gguf",
+          "s": 16056478688,
           "on": false,
           "q": "q4_0",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_0_4_4.gguf",
-          "s": 4431391424,
+          "p": "Qwen3.8-27B-Q4_1.gguf",
+          "s": 17540705248,
           "on": false,
-          "q": "q4_0_4_4",
+          "q": "q4_1",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_0_4_8.gguf",
-          "s": 4431391424,
+          "p": "Qwen3.8-27B-Q8_0.gguf",
+          "s": 29047086048,
           "on": false,
-          "q": "q4_0_4_8",
+          "q": "q8_0",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_0_8_8.gguf",
-          "s": 4431391424,
+          "p": "Qwen3.8-27B-UD-IQ1_M.gguf",
+          "s": 6729166848,
           "on": false,
-          "q": "q4_0_8_8",
+          "q": "iq1_m",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_K_L.gguf",
-          "s": 5087564480,
+          "p": "Qwen3.8-27B-UD-IQ1_S.gguf",
+          "s": 6192222208,
           "on": false,
-          "q": "q4_k_l",
+          "q": "iq1_s",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
-          "s": 4683074240,
+          "p": "Qwen3.8-27B-UD-IQ2_S.gguf",
+          "s": 8422719488,
+          "on": false,
+          "q": "iq2_s",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-IQ2_XS.gguf",
+          "s": 7625883648,
+          "on": false,
+          "q": "iq2_xs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-IQ2_XXS.gguf",
+          "s": 7206043648,
+          "on": false,
+          "q": "iq2_xxs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-IQ3_S.gguf",
+          "s": 12040883104,
+          "on": false,
+          "q": "iq3_s",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-IQ3_XXS.gguf",
+          "s": 10934860704,
+          "on": false,
+          "q": "iq3_xxs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-IQ4_XS.gguf",
+          "s": 14352911264,
+          "on": false,
+          "q": "iq4_xs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-Q2_K_XL.gguf",
+          "s": 9948666784,
+          "on": false,
+          "q": "q2_k_xl",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+          "s": 13146393504,
+          "on": false,
+          "q": "q3_k_xl",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+          "s": 16564259744,
           "on": true,
           "q": "q4_k_m",
           "why": null
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q4_K_S.gguf",
-          "s": 4457769664,
+          "p": "Qwen3.8-27B-UD-Q4_K_S.gguf",
+          "s": 15358213024,
           "on": false,
           "q": "q4_k_s",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q5_K_L.gguf",
-          "s": 5781197504,
+          "p": "Qwen3.8-27B-UD-Q4_K_XL.gguf",
+          "s": 17659407264,
           "on": false,
-          "q": "q5_k_l",
+          "q": "q4_k_xl",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q5_K_M.gguf",
-          "s": 5444831936,
+          "p": "Qwen3.8-27B-UD-Q5_K_M.gguf",
+          "s": 19870878624,
           "on": false,
           "q": "q5_k_m",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q5_K_S.gguf",
-          "s": 5315177152,
+          "p": "Qwen3.8-27B-UD-Q5_K_S.gguf",
+          "s": 18764794784,
           "on": false,
           "q": "q5_k_s",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q6_K.gguf",
-          "s": 6254199488,
+          "p": "Qwen3.8-27B-UD-Q5_K_XL.gguf",
+          "s": 20976962464,
+          "on": false,
+          "q": "q5_k_xl",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-Q6_K.gguf",
+          "s": 21980441504,
           "on": false,
           "q": "q6_k",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q6_K_L.gguf",
-          "s": 6518182592,
+          "p": "Qwen3.8-27B-UD-Q6_K_L.gguf",
+          "s": 24181549984,
           "on": false,
           "q": "q6_k_l",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-Q8_0.gguf",
-          "s": 8098525888,
+          "p": "Qwen3.8-27B-UD-Q6_K_M.gguf",
+          "s": 23087180704,
           "on": false,
-          "q": "q8_0",
+          "q": "q6_k_m",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct-f16.gguf",
-          "s": 15237853600,
+          "p": "Qwen3.8-27B-UD-Q6_K_XL.gguf",
+          "s": 25299061664,
           "on": false,
-          "q": "f16",
+          "q": "q6_k_xl",
           "why": "other quantization"
         },
         {
-          "p": "Qwen2.5-7B-Instruct.imatrix",
-          "s": 4536678,
+          "p": "Qwen3.8-27B-UD-Q8_K_L.gguf",
+          "s": 28045695904,
+          "on": false,
+          "q": "q8_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen3.8-27B-UD-Q8_K_XL.gguf",
+          "s": 31457991680,
+          "on": false,
+          "q": "q8_k_xl",
+          "why": "other quantization"
+        },
+        { "p": "README.md", "s": 6945, "on": true, "q": null, "why": null },
+        { "p": "config.json", "s": 3760, "on": true, "q": null, "why": null },
+        {
+          "p": "imatrix_unsloth.gguf",
+          "s": 13642656,
           "on": false,
           "q": null,
           "why": "not needed to serve"
         },
         {
-          "p": "README.md",
-          "s": 10166,
-          "on": true,
-          "q": null,
-          "why": null
-        }
-      ]
-    },
-    {
-      "repo": "ggml-org/gemma-3-4b-it-GGUF",
-      "label": "GGUF with a vision projector",
-      "sha": "d0976223747697cb51e056d85c532013931fe52e",
-      "gated": false,
-      "gguf": true,
-      "prefix": "gemma-3-4b-it-gguf-q4_k_m",
-      "prefix_base": "gemma-3-4b-it-gguf",
-      "files": [
-        {
-          "p": ".gitattributes",
-          "s": 1817,
+          "p": "mmproj-BF16.gguf",
+          "s": 931146432,
           "on": false,
           "q": null,
-          "why": "hidden file"
+          "why": "vision projector (helper)"
         },
         {
-          "p": "README.md",
-          "s": 21856,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "gemma-3-4b-it-Q4_K_M.gguf",
-          "s": 2489757856,
-          "on": true,
-          "q": "q4_k_m",
-          "why": null
-        },
-        {
-          "p": "gemma-3-4b-it-Q8_0.gguf",
-          "s": 4130226336,
-          "on": false,
-          "q": "q8_0",
-          "why": "other quantization"
-        },
-        {
-          "p": "gemma-3-4b-it-f16.gguf",
-          "s": 7767474336,
-          "on": false,
-          "q": "f16",
-          "why": "other quantization"
-        },
-        {
-          "p": "mmproj-model-f16.gguf",
-          "s": 851251104,
+          "p": "mmproj-F16.gguf",
+          "s": 927607488,
           "on": false,
           "q": null,
           "why": "vision projector (helper)"
@@ -364,326 +384,1273 @@
       ]
     },
     {
-      "repo": "meta-llama/Llama-3.1-8B-Instruct",
-      "label": "Gated, with original/",
-      "sha": "0e9e39f249a16976918f6564b8830bc894c89659",
-      "gated": true,
+      "repo": "zai-org/GLM-5.3-Flash",
+      "label": "Mixture of experts, 62 shards",
+      "sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+      "gated": false,
       "gguf": false,
-      "prefix": "llama-3.1-8b-instruct",
-      "prefix_base": "llama-3.1-8b-instruct",
+      "prefix": "glm-5.3-flash",
+      "prefix_base": "glm-5.3-flash",
       "files": [
         {
-          "p": ".gitattributes",
-          "s": 1519,
+          "p": ".eval_results/GLM-5.3-Flash.yaml",
+          "s": 845,
           "on": false,
           "q": null,
-          "why": "hidden file"
+          "why": "hidden folder"
         },
         {
-          "p": "LICENSE",
-          "s": 7627,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "README.md",
-          "s": 44044,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "USE_POLICY.md",
-          "s": 4691,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "config.json",
-          "s": 855,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "generation_config.json",
-          "s": 184,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "model-00001-of-00004.safetensors",
-          "s": 4976698672,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "model-00002-of-00004.safetensors",
-          "s": 4999802720,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "model-00003-of-00004.safetensors",
-          "s": 4915916176,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "model-00004-of-00004.safetensors",
-          "s": 1168138808,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "model.safetensors.index.json",
-          "s": 23950,
-          "on": true,
-          "q": null,
-          "why": null
-        },
-        {
-          "p": "original/consolidated.00.pth",
-          "s": 16060617592,
+          "p": ".eval_results/agents-last-exam.yaml",
+          "s": 290,
           "on": false,
           "q": null,
-          "why": "original/ checkpoint"
+          "why": "hidden folder"
         },
+        { "p": ".gitattributes", "s": 1570, "on": false, "q": null, "why": "hidden file" },
+        { "p": "LICENSE", "s": 1070, "on": true, "q": null, "why": null },
+        { "p": "README.md", "s": 8027, "on": true, "q": null, "why": null },
+        { "p": "chat_template.jinja", "s": 10830, "on": true, "q": null, "why": null },
+        { "p": "config.json", "s": 69416, "on": true, "q": null, "why": null },
+        { "p": "generation_config.json", "s": 194, "on": true, "q": null, "why": null },
         {
-          "p": "original/params.json",
-          "s": 199,
-          "on": false,
-          "q": null,
-          "why": "original/ checkpoint"
-        },
-        {
-          "p": "original/tokenizer.model",
-          "s": 2183982,
-          "on": false,
-          "q": null,
-          "why": "original/ checkpoint"
-        },
-        {
-          "p": "special_tokens_map.json",
-          "s": 296,
+          "p": "model-00001-of-00062.safetensors",
+          "s": 5365306704,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "tokenizer.json",
-          "s": 9085657,
+          "p": "model-00002-of-00062.safetensors",
+          "s": 5320647824,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "tokenizer_config.json",
-          "s": 55351,
+          "p": "model-00003-of-00062.safetensors",
+          "s": 5363467432,
           "on": true,
           "q": null,
           "why": null
-        }
+        },
+        {
+          "p": "model-00004-of-00062.safetensors",
+          "s": 5364342296,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00005-of-00062.safetensors",
+          "s": 5363915920,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00006-of-00062.safetensors",
+          "s": 5361809384,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00007-of-00062.safetensors",
+          "s": 5364342528,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00008-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00009-of-00062.safetensors",
+          "s": 5364169856,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00010-of-00062.safetensors",
+          "s": 5361982080,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00011-of-00062.safetensors",
+          "s": 5363915912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00012-of-00062.safetensors",
+          "s": 5364342288,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00013-of-00062.safetensors",
+          "s": 5361809408,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00014-of-00062.safetensors",
+          "s": 5364342504,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00015-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00016-of-00062.safetensors",
+          "s": 5361809176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00017-of-00062.safetensors",
+          "s": 5364084560,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00018-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00019-of-00062.safetensors",
+          "s": 5364342272,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00020-of-00062.safetensors",
+          "s": 5361809528,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00021-of-00062.safetensors",
+          "s": 5364342376,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00022-of-00062.safetensors",
+          "s": 5363915936,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00023-of-00062.safetensors",
+          "s": 5361809264,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00024-of-00062.safetensors",
+          "s": 5364342640,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00025-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00026-of-00062.safetensors",
+          "s": 5364342272,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00027-of-00062.safetensors",
+          "s": 5361809560,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00028-of-00062.safetensors",
+          "s": 5363915976,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00029-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00030-of-00062.safetensors",
+          "s": 5361809296,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00031-of-00062.safetensors",
+          "s": 5364341544,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00032-of-00062.safetensors",
+          "s": 5363915232,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00033-of-00062.safetensors",
+          "s": 5364342272,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00034-of-00062.safetensors",
+          "s": 5361809552,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00035-of-00062.safetensors",
+          "s": 5363915984,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00036-of-00062.safetensors",
+          "s": 5364342304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00037-of-00062.safetensors",
+          "s": 5361809288,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00038-of-00062.safetensors",
+          "s": 5364342624,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00039-of-00062.safetensors",
+          "s": 5364342296,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00040-of-00062.safetensors",
+          "s": 5363915912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00041-of-00062.safetensors",
+          "s": 5361809552,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00042-of-00062.safetensors",
+          "s": 5364342368,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00043-of-00062.safetensors",
+          "s": 5364342296,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00044-of-00062.safetensors",
+          "s": 5361809312,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00045-of-00062.safetensors",
+          "s": 5364342600,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00046-of-00062.safetensors",
+          "s": 5363915368,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00047-of-00062.safetensors",
+          "s": 5364341072,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00048-of-00062.safetensors",
+          "s": 5361809576,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00049-of-00062.safetensors",
+          "s": 5364342344,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00050-of-00062.safetensors",
+          "s": 5364342312,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00051-of-00062.safetensors",
+          "s": 5361809336,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00052-of-00062.safetensors",
+          "s": 5364342576,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00053-of-00062.safetensors",
+          "s": 5363915936,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00054-of-00062.safetensors",
+          "s": 5364342272,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00055-of-00062.safetensors",
+          "s": 5361808304,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00056-of-00062.safetensors",
+          "s": 5364341080,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00057-of-00062.safetensors",
+          "s": 5364341048,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00058-of-00062.safetensors",
+          "s": 5361808088,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00059-of-00062.safetensors",
+          "s": 5363914912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00060-of-00062.safetensors",
+          "s": 5364341064,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00061-of-00062.safetensors",
+          "s": 5303993768,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00062-of-00062.safetensors",
+          "s": 1261584968,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        { "p": "model.safetensors.index.json", "s": 8406613, "on": true, "q": null, "why": null },
+        { "p": "processor_config.json", "s": 909, "on": true, "q": null, "why": null },
+        { "p": "tokenizer.json", "s": 20217442, "on": true, "q": null, "why": null },
+        { "p": "tokenizer_config.json", "s": 761, "on": true, "q": null, "why": null }
       ]
     },
     {
-      "repo": "openai-community/gpt2",
-      "label": "Many formats",
-      "sha": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "repo": "moonshotai/Kimi-K3",
+      "label": "Very large: 1.56 TB",
+      "sha": "0352df43ab9ad7b90c37b473adbcdda2d4a7a66b",
       "gated": false,
       "gguf": false,
-      "prefix": "gpt2",
-      "prefix_base": "gpt2",
+      "prefix": "kimi-k3",
+      "prefix_base": "kimi-k3",
       "files": [
         {
-          "p": ".gitattributes",
-          "s": 445,
+          "p": ".eval_results/apex-agents.yaml",
+          "s": 157,
           "on": false,
           "q": null,
-          "why": "hidden file"
+          "why": "hidden folder"
         },
         {
-          "p": "64-8bits.tflite",
-          "s": 125162496,
+          "p": ".eval_results/deep-swe.yaml",
+          "s": 156,
           "on": false,
           "q": null,
-          "why": "TF Lite weights"
+          "why": "hidden folder"
         },
         {
-          "p": "64-fp16.tflite",
-          "s": 248269688,
+          "p": ".eval_results/gpqa.yaml",
+          "s": 152,
           "on": false,
           "q": null,
-          "why": "TF Lite weights"
+          "why": "hidden folder"
         },
+        { "p": ".eval_results/hle.yaml", "s": 139, "on": false, "q": null, "why": "hidden folder" },
         {
-          "p": "64.tflite",
-          "s": 495791932,
+          "p": ".eval_results/moonshotai__Kimi-K3.yaml",
+          "s": 211,
           "on": false,
           "q": null,
-          "why": "TF Lite weights"
+          "why": "hidden folder"
         },
+        { "p": ".gitattributes", "s": 1639, "on": false, "q": null, "why": "hidden file" },
+        { "p": "LICENSE", "s": 3065, "on": true, "q": null, "why": null },
+        { "p": "README.md", "s": 45299, "on": true, "q": null, "why": null },
+        { "p": "assets/kimi-logo.png", "s": 87988, "on": true, "q": null, "why": null },
+        { "p": "config.json", "s": 7006, "on": true, "q": null, "why": null },
+        { "p": "configuration_kimi_k3.py", "s": 11343, "on": true, "q": null, "why": null },
+        { "p": "encoding_k3.py", "s": 26672, "on": true, "q": null, "why": null },
+        { "p": "generation_config.json", "s": 53, "on": true, "q": null, "why": null },
+        { "p": "kimi_k3_processor.py", "s": 7660, "on": true, "q": null, "why": null },
+        { "p": "kimi_k3_vision_processing.py", "s": 6686, "on": true, "q": null, "why": null },
+        { "p": "media_utils.py", "s": 13844, "on": true, "q": null, "why": null },
         {
-          "p": "README.md",
-          "s": 8092,
+          "p": "model-00001-of-000096.safetensors",
+          "s": 2341216112,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "config.json",
-          "s": 665,
+          "p": "model-00002-of-000096.safetensors",
+          "s": 16990911504,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "flax_model.msgpack",
-          "s": 497764120,
-          "on": false,
-          "q": null,
-          "why": "Flax weights"
-        },
-        {
-          "p": "generation_config.json",
-          "s": 124,
+          "p": "model-00003-of-000096.safetensors",
+          "s": 16990911504,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "merges.txt",
-          "s": 456318,
+          "p": "model-00004-of-000096.safetensors",
+          "s": 16567501776,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "model.safetensors",
-          "s": 548105171,
+          "p": "model-00005-of-000096.safetensors",
+          "s": 16990911504,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "onnx/config.json",
-          "s": 879,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/decoder_model.onnx",
-          "s": 653665842,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/decoder_model_merged.onnx",
-          "s": 655189339,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/decoder_with_past_model.onnx",
-          "s": 653672649,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/generation_config.json",
-          "s": 119,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/merges.txt",
-          "s": 456318,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/special_tokens_map.json",
-          "s": 99,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/tokenizer.json",
-          "s": 2107653,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/tokenizer_config.json",
-          "s": 234,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "onnx/vocab.json",
-          "s": 798156,
-          "on": false,
-          "q": null,
-          "why": "ONNX export"
-        },
-        {
-          "p": "pytorch_model.bin",
-          "s": 548118077,
-          "on": false,
-          "q": null,
-          "why": "duplicate weights (.safetensors exists)"
-        },
-        {
-          "p": "rust_model.ot",
-          "s": 702517648,
-          "on": false,
-          "q": null,
-          "why": "Rust weights"
-        },
-        {
-          "p": "tf_model.h5",
-          "s": 497933648,
-          "on": false,
-          "q": null,
-          "why": "TensorFlow weights"
-        },
-        {
-          "p": "tokenizer.json",
-          "s": 1355256,
+          "p": "model-00006-of-000096.safetensors",
+          "s": 16990911504,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "tokenizer_config.json",
-          "s": 26,
+          "p": "model-00007-of-000096.safetensors",
+          "s": 16990911504,
           "on": true,
           "q": null,
           "why": null
         },
         {
-          "p": "vocab.json",
-          "s": 1042301,
+          "p": "model-00008-of-000096.safetensors",
+          "s": 16567501776,
           "on": true,
           "q": null,
           "why": null
-        }
+        },
+        {
+          "p": "model-00009-of-000096.safetensors",
+          "s": 16990911504,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00010-of-000096.safetensors",
+          "s": 16990911504,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00011-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00012-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00013-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00014-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00015-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00016-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00017-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00018-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00019-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00020-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00021-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00022-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00023-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00024-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00025-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00026-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00027-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00028-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00029-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00030-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00031-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00032-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00033-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00034-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00035-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00036-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00037-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00038-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00039-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00040-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00041-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00042-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00043-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00044-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00045-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00046-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00047-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00048-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00049-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00050-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00051-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00052-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00053-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00054-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00055-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00056-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00057-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00058-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00059-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00060-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00061-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00062-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00063-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00064-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00065-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00066-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00067-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00068-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00069-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00070-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00071-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00072-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00073-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00074-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00075-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00076-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00077-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00078-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00079-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00080-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00081-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00082-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00083-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00084-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00085-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00086-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00087-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00088-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00089-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00090-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00091-of-000096.safetensors",
+          "s": 16990916912,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00092-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00093-of-000096.safetensors",
+          "s": 16567507176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00094-of-000096.safetensors",
+          "s": 4697664072,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00095-of-000096.safetensors",
+          "s": 92289328,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00096-of-000096.safetensors",
+          "s": 802448352,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        { "p": "model.safetensors.index.json", "s": 59764096, "on": true, "q": null, "why": null },
+        { "p": "modeling_kimi_k3.py", "s": 53444, "on": true, "q": null, "why": null },
+        { "p": "modeling_kimi_linear.py", "s": 51506, "on": true, "q": null, "why": null },
+        { "p": "preprocessor_config.json", "s": 1011, "on": true, "q": null, "why": null },
+        { "p": "tiktoken.model", "s": 2795286, "on": true, "q": null, "why": null },
+        { "p": "tokenization_kimi.py", "s": 16145, "on": true, "q": null, "why": null },
+        { "p": "tokenizer_config.json", "s": 3478, "on": true, "q": null, "why": null }
+      ]
+    },
+    {
+      "repo": "openai/gpt-oss-20b",
+      "label": "original/ and metal/ copies",
+      "sha": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "gated": false,
+      "gguf": false,
+      "prefix": "gpt-oss-20b",
+      "prefix_base": "gpt-oss-20b",
+      "files": [
+        { "p": ".gitattributes", "s": 1570, "on": false, "q": null, "why": "hidden file" },
+        { "p": "LICENSE", "s": 11357, "on": true, "q": null, "why": null },
+        { "p": "README.md", "s": 7095, "on": true, "q": null, "why": null },
+        { "p": "USAGE_POLICY", "s": 200, "on": true, "q": null, "why": null },
+        { "p": "chat_template.jinja", "s": 16738, "on": true, "q": null, "why": null },
+        { "p": "config.json", "s": 1806, "on": true, "q": null, "why": null },
+        { "p": "generation_config.json", "s": 177, "on": true, "q": null, "why": null },
+        {
+          "p": "metal/model.bin",
+          "s": 13750886400,
+          "on": false,
+          "q": null,
+          "why": "Apple Metal copy (.safetensors exists)"
+        },
+        {
+          "p": "model-00000-of-00002.safetensors",
+          "s": 4792272488,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00001-of-00002.safetensors",
+          "s": 4798702184,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00002-of-00002.safetensors",
+          "s": 4170342232,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        { "p": "model.safetensors.index.json", "s": 36355, "on": true, "q": null, "why": null },
+        {
+          "p": "original/config.json",
+          "s": 376,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        {
+          "p": "original/dtypes.json",
+          "s": 13082,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        {
+          "p": "original/model.safetensors",
+          "s": 13761300984,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        { "p": "special_tokens_map.json", "s": 98, "on": true, "q": null, "why": null },
+        { "p": "tokenizer.json", "s": 27868174, "on": true, "q": null, "why": null },
+        { "p": "tokenizer_config.json", "s": 4200, "on": true, "q": null, "why": null }
       ]
     }
   ]
