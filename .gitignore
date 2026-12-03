@@ -1,4 +1,7 @@
 node_modules/
 dist/
+# Generated from docs/ in the kweights code repository: npm run sync-docs
+src/content/docs/docs/
+kweights-src/
 .astro/
 .DS_Store

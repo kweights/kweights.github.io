@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The kweights code repository may send this after a docs change.
+  repository_dispatch:
+    types: [docs]
 
 permissions:
   contents: read
@@ -25,13 +28,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The docs pages come from docs/ in the code repository (scripts/sync-docs.mjs).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kweights/kweights
+          path: kweights-src
+          sparse-checkout: docs
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run sync-docs
+        env:
+          KWEIGHTS_REPO: ${{ github.workspace }}/kweights-src
       - run: npm run lint
       - run: npm run build
+        env:
+          KWEIGHTS_REPO: ${{ github.workspace }}/kweights-src
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - if: github.event_name != 'pull_request'

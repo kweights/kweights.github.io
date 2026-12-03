@@ -6,8 +6,8 @@
 //   2. relative links a/b.md#x   -> /docs/a/b/#x
 //   3. GitHub alerts "> [!NOTE]"  -> Starlight asides ":::note[Title]"
 //
-// Source: $KWEIGHTS_REPO, else ../kweights next to this repository. When neither exists
-// (for example in CI while the code repository is private), the committed copy is kept.
+// Source: $KWEIGHTS_REPO, else ../kweights next to this repository (CI checks out docs/ only).
+// The output folder is not committed. Without a source, an existing copy is kept.
 // Usage: node scripts/sync-docs.mjs [--check]   (--check: fail if the copy is out of date)
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
@@ -36,12 +36,15 @@ repository (github.com/kweights/kweights). Do not edit it here: change the docs 
 `;
 
 if (!existsSync(src)) {
-  if (process.env.KWEIGHTS_REPO) {
-    console.error(`sync-docs: ${src} not found (KWEIGHTS_REPO is set)`);
-    process.exit(1);
+  if (!process.env.KWEIGHTS_REPO && existsSync(join(out, "index.md"))) {
+    console.log(`sync-docs: ${src} not found, keeping the existing copy`);
+    process.exit(0);
   }
-  console.log(`sync-docs: ${src} not found, keeping the committed copy`);
-  process.exit(0);
+  console.error(
+    `sync-docs: ${src} not found. Clone https://github.com/kweights/kweights next to this ` +
+      "repository, or set KWEIGHTS_REPO to its path.",
+  );
+  process.exit(1);
 }
 
 const walk = (dir) =>

@@ -54,10 +54,11 @@ helm install kweights deploy/helm/kweights \\
     </SectionHead>
 
     <p class="warning">
-      <strong>Coming with the first release.</strong> The code repository and the images are private
-      until v0.2.0 is released. The commands below are for that release. Add{" "}
-      <code>--set operator.enabled=true</code> for the operator and PVC targets. The{" "}
-      <a href="/docs/getting-started/installation/">installation guide</a> has the details.
+      <strong>No release yet.</strong> The code and the images are public. Until v0.2.0 is tagged,
+      the images only have the tag <code>main</code>: add <code>--set image.tag=main</code>. Add{" "}
+      <code>--set operator.enabled=true --set operator.image.tag=main</code> for the operator and
+      PVC targets. The <a href="/docs/getting-started/installation/">installation guide</a> has the
+      details.
     </p>
 
     <div class="install" data-install>

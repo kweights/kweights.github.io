@@ -62,9 +62,9 @@ undoes three rules that make them render on GitHub:
 
 - Do not edit `src/content/docs/docs/`: change the page in the code repository instead.
 - `npm run dev` and `npm run build` sync first. The source is `$KWEIGHTS_REPO`, or `../kweights`
-  next to this repository. Without either, the committed copy is used. CI uses the committed
-  copy while the code repository is private, so run `npm run sync-docs` and commit the result
-  after a docs change there.
+  next to this repository: clone https://github.com/kweights/kweights there. The copy is not
+  committed. CI checks out `docs/` of the code repository and syncs before lint and build.
+- The code repository can trigger a rebuild with a `repository_dispatch` event of type `docs`.
 - `node scripts/sync-docs.mjs --check` fails when the committed copy is out of date.
 - A new page needs its slug in `src/sidebar.mjs`: `docs/<folder>/<file name without .md>`.
 
