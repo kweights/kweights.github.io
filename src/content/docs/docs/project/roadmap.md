@@ -13,18 +13,20 @@ Built and tested:
 - Sign-in modes `openshift`, `oidc`, `proxy` and `none`; RBAC with `SubjectAccessReview`.
 - File selection, completeness checks, provenance file, deploy hint.
 - Background jobs that resume; Prometheus metrics; probes.
-- The container image and the Helm chart, tested in CI.
+- Images on ghcr.io and the Helm chart, built and tested in CI.
 
-Still to do: a first test on an OpenShift AI cluster, a published image, the first release.
+Still to do: a first test on an OpenShift AI cluster, then the 0.1.0 release.
 
-## v0.2: KWeight resource and operator (coming)
+## v0.2: KWeight resource and operator (preview)
+
+Written and tested in CI, off by default (`operator.enabled`):
 
 - A namespaced `KWeight` custom resource per import: `oc get kweights`.
 - A Go operator runs each import as a Job in the target project.
 - PVC targets, marked as model storage for the OpenShift AI dashboard.
-- The web UI creates KWeights.
+- The web UI creates KWeights, into an S3 connection or a PVC.
 
-The design is agreed: see [the KWeight resource](/docs/concepts/kweight-resource/).
+Still to do: a test on a cluster. See [the KWeight resource](/docs/concepts/kweight-resource/).
 
 ## Later
 

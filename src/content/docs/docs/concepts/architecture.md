@@ -48,8 +48,9 @@ The job list survives: it is on the data volume. Running jobs become `interrupte
 Files already in the bucket survive and are skipped on **Resume**.
 Tokens do not survive: they are only in memory.
 
-## Planned for v0.2
+## With the operator (preview)
 
-The [KWeight resource](/docs/concepts/kweight-resource/) moves the import into a Kubernetes Job
-in the target project, run by an operator. The web UI then creates KWeights, and the SQLite
-job store goes away.
+With `operator.enabled=true`, each import is a [KWeight](/docs/concepts/kweight-resource/). The
+operator runs it as a Kubernetes Job in the target project, with the same import code. The web
+UI creates KWeights instead of jobs (`IMPORT_RUNNER=kweights`), and the Activity page shows
+them. Tokens typed in the page go into a Secret in the project, owned by the KWeight.

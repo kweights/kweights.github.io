@@ -1,6 +1,7 @@
 ---
 import SectionHead from "./SectionHead.astro";
 
+// Keep in step with src/content/docs/docs/project/roadmap.md and the main repository's CHANGELOG.
 const milestones = [
   {
     version: "v0.1",
@@ -9,19 +10,21 @@ const milestones = [
     title: "Web app and Helm chart",
     items: [
       "Import, Models and Activity pages; RBAC; sign-in modes; checks; metrics. Built and tested.",
-      "Container image and Helm chart. Built and tested in CI.",
-      "Still to do: a first test on an OpenShift AI cluster, a published image, a release.",
+      "Images on ghcr.io and the Helm chart, built and tested in CI.",
+      "Still to do: a first test on an OpenShift AI cluster, then the 0.1.0 release.",
     ],
   },
   {
     version: "v0.2",
-    state: "Coming",
+    state: "Preview",
+    current: true,
     title: "KWeight resource and operator",
     items: [
-      "A KWeight custom resource per import: oc get kweights.",
+      "A KWeight custom resource per import: oc get kweights. Written and tested in CI.",
       "A Go operator runs each import as a Job in the project.",
       "PVC targets, marked as model storage for the OpenShift AI dashboard.",
-      "The web UI creates KWeights.",
+      "The web UI creates KWeights, into an S3 connection or a PVC.",
+      "Still to do: a test on a cluster. Off by default until then (operator.enabled).",
     ],
   },
   {
@@ -42,7 +45,7 @@ const milestones = [
       id="roadmap-title"
       number="08"
       eyebrow="Roadmap"
-      title="Helm chart today, operator coming."
+      title="Helm chart today, operator in preview."
     >
       <p>kweights is in early development. There is no release yet.</p>
     </SectionHead>
@@ -51,7 +54,7 @@ const milestones = [
         <li class:list={{ current: m.current }}>
           <p class="ver">
             <span class="version">{m.version}</span>
-            <span class:list={["tag", m.current ? "tag-today" : "tag-coming"]}>{m.state}</span>
+            <span class:list={["tag", m.state === "In progress" ? "tag-today" : "tag-coming"]}>{m.state}</span>
           </p>
           <h3>{m.title}</h3>
           <ul>
@@ -63,8 +66,8 @@ const milestones = [
       ))}
     </ol>
     <p class="more">
-      The design of the <a href="/docs/concepts/kweight-resource/">KWeight resource</a> is agreed
-      and public.
+      Read about the <a href="/docs/concepts/kweight-resource/">KWeight resource</a> and the{" "}
+      <a href="/docs/project/roadmap/">full roadmap</a>.
     </p>
   </div>
 </section>

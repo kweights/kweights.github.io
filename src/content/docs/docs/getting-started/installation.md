@@ -22,8 +22,9 @@ The chart is in `deploy/helm/kweights` in the [main repository](https://github.c
 ## Build the image
 
 :::note
-The image `ghcr.io/kweights/kweights` is not published yet. Until it is, build it and push it
-to a registry the cluster can pull from.
+CI publishes `ghcr.io/kweights/kweights:main` and `ghcr.io/kweights/kweights-operator:main`.
+While the code repository is private, these images are private too. Until the first release,
+build the image and push it to a registry the cluster can pull from.
 :::
 
 ```bash
@@ -155,6 +156,19 @@ helm uninstall kweights -n kweights
 An upgrade restarts the pod. Running imports are marked "interrupted"; resume them on the
 Activity page. Uninstall keeps the models in the buckets. It deletes the data volume with the
 job list.
+
+## The operator (preview)
+
+```bash
+helm upgrade kweights deploy/helm/kweights -n kweights --reuse-values --set operator.enabled=true
+```
+
+This adds the `KWeight` resource, the operator and roles. Imports then run as Jobs in each
+project, and the Import page can store models on a PVC. It has not been tested on a cluster
+yet. See [the KWeight resource](/docs/concepts/kweight-resource/).
+
+Uninstall keeps the CRD and the KWeights. To remove them too, run
+`oc delete kweights --all -A` before `helm uninstall`.
 
 ## Next steps
 

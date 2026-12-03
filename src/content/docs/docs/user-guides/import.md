@@ -3,7 +3,8 @@ title: Import a model
 description: Look up a Hugging Face model, choose the files and the target, and start an import.
 ---
 
-The **Import** page takes a Hugging Face model to one of your project's S3 connections.
+The **Import** page takes a Hugging Face model to one of your project's S3 connections, or,
+with the operator, to one of its PVCs.
 
 ## Look up the model
 
@@ -54,7 +55,9 @@ Then enter a Hugging Face token in **Hugging Face token** before **Look up**.
 
 - kweights tells you whether Hugging Face accepted the token and whether you have access.
 - The token is kept in server memory for this import only. It is never written to disk.
-- If kweights restarts during the import, the job asks for the token again when you resume it.
+  If kweights restarts during the import, the job asks for the token again when you resume it.
+- With the operator, the token goes into a Secret in your project instead. Deleting the import
+  deletes it.
 
 ## Choose the target
 
@@ -62,7 +65,9 @@ Then enter a Hugging Face token in **Hugging Face token** before **Look up**.
    [access and permissions](/docs/administration/access/).
 2. **S3 connection**: the S3 connections of that project, as the OpenShift AI dashboard shows
    them. With one shared bucket there is a single choice.
-3. **Folder in the bucket**: suggested from the model name. Lower-case letters, digits, `.`, `_`
+3. **Store in** (with the operator only): **S3 connection** or **PVC**. A PVC holds one model;
+   see [PVC targets](/docs/administration/storage/#pvc-targets-preview).
+4. **Folder in the bucket** (or on the PVC): suggested from the model name. Lower-case letters, digits, `.`, `_`
    and `-`, up to 4 levels separated by `/`.
 
 Under the folder, kweights tells you:
@@ -74,5 +79,5 @@ Under the folder, kweights tells you:
 
 ## Start
 
-Choose **Import into** _connection_. The [Activity](/docs/user-guides/activity/) page opens.
+Choose **Import into** _connection_ (or _PVC_). The [Activity](/docs/user-guides/activity/) page opens.
 You may close the browser: the job keeps running in the cluster.

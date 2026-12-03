@@ -38,6 +38,12 @@ The chart is in `deploy/helm/kweights`. Set values with `--set`, `--set-json` or
 | `networkPolicy.enabled`                                  | `true`                                        | Create the NetworkPolicy                                                                   |
 | `resources`                                              | 100m CPU, 512Mi to 2Gi memory                 | App container resources                                                                    |
 | `extraEnv`, `extraVolumes`, `extraVolumeMounts`          | empty                                         | Anything else                                                                              |
+| `operator.enabled`                                       | `false`                                       | Install the operator and the KWeight CRD (preview)                                         |
+| `operator.webImports`                                    | `true`                                        | The web page creates KWeights                                                              |
+| `operator.installCRD`, `.aggregateRoles`                 | `true`                                        | CRD, and KWeight rights in the edit, admin and view roles                                  |
+| `operator.importer.stagingSize`                          | `100Gi`                                       | Staging volume of S3 imports (largest file)                                                |
+| `operator.importer.stagingStorageClass`                  | empty                                         | A PVC per import instead of an emptyDir                                                    |
+| `operator.openshiftCA`                                   | `true`                                        | Trust OpenShift's CA bundle and service CA in importers                                    |
 
 Every value, with comments, is in [values.yaml](https://github.com/kweights/kweights/blob/main/deploy/helm/kweights/values.yaml).
 The environment variables behind them are in the [configuration reference](/docs/reference/configuration/).

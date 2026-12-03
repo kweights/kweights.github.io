@@ -27,10 +27,15 @@ kweights does not deploy models. It tells you what to enter in OpenShift AI's
 If a folder holds several GGUF models, the runtime cannot guess which one to load.
 Set `MODEL_FILE` in the deployment, or import each quantization into its own folder (the default).
 
-## Planned
+## With the operator (preview)
 
-:::note[Planned for v0.2]
-With the [KWeight resource](/docs/concepts/kweight-resource/), the same pair (connection and path,
-or a PVC and path) will be in the resource's `status.deploy`. PVC targets will be marked as model
-storage so the dashboard offers them in **Deploy model**.
-:::
+With the [KWeight resource](/docs/concepts/kweight-resource/), the same pair is in the
+resource's `status.deploy`:
+
+```bash
+oc get kw qwen3-8b -n team-a -o jsonpath='{.status.deploy}'
+```
+
+For an S3 target it holds the connection and the path. For a PVC it holds the PVC
+(`clusterStorage`) and the path. A PVC is marked as model storage, so **Deploy model** offers it
+under cluster storage.

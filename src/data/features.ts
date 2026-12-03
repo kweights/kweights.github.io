@@ -1,10 +1,11 @@
 // Feature list for the landing page. Keep it true: "today" means it exists in v0.1,
+// "preview" means the code exists but has not been tested on a cluster yet,
 // "coming" means it is planned (docs/design/kweight-crd.md in the main repository).
 
 export interface Feature {
   title: string;
   text: string;
-  status: "today" | "coming";
+  status: "today" | "preview" | "coming";
 }
 
 export const features: Feature[] = [
@@ -55,12 +56,12 @@ export const features: Feature[] = [
   },
   {
     title: "KWeight resource and operator",
-    text: "One Kubernetes resource per import: oc apply, oc get kweights. Each import runs as a Job in the project. The web UI then creates KWeights.",
-    status: "coming",
+    text: "One Kubernetes resource per import: oc apply, oc get kweights. Each import runs as a Job in the project, and the web UI creates KWeights. Turn it on with operator.enabled in the chart.",
+    status: "preview",
   },
   {
     title: "PVC targets",
-    text: "Import into a PersistentVolumeClaim, marked as model storage so the OpenShift AI dashboard offers it in Deploy model.",
-    status: "coming",
+    text: "Import into a PersistentVolumeClaim, from the web page or a KWeight. The PVC is marked as model storage, so the OpenShift AI dashboard offers it in Deploy model.",
+    status: "preview",
   },
 ];

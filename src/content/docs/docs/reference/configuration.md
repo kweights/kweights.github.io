@@ -82,6 +82,7 @@ With `CONNECTIONS_SOURCE=static`:
 
 | Variable              | Default                  | Meaning                                                                                                                                                                      |
 | --------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IMPORT_RUNNER`       | `local`                  | `local`: this app downloads and uploads. `kweights`: "Import" creates a KWeight, run by the operator as a Job in the project                                                 |
 | `DATA_DIR`            | `/data`                  | Persistent volume: job database and staging area                                                                                                                             |
 | `JOB_WORKERS`         | `2`                      | Imports that run at the same time                                                                                                                                            |
 | `STAGING_HEADROOM_MB` | `512`                    | Space kept free on the staging volume                                                                                                                                        |

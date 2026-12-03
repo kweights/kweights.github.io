@@ -18,8 +18,10 @@ import { features } from "../data/features";
             <span class="code">F-{String(i + 1).padStart(2, "0")}</span>
             {f.status === "today" ? (
               <span class="tag tag-today">v0.1</span>
+            ) : f.status === "preview" ? (
+              <span class="tag tag-coming">preview</span>
             ) : (
-              <span class="tag tag-coming">coming in v0.2</span>
+              <span class="tag tag-coming">coming</span>
             )}
           </div>
           <h3>{f.title}</h3>

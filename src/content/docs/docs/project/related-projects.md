@@ -35,7 +35,7 @@ It downloads the whole repository, then uploads it.
 | Disk needed        | The whole model                                          | The largest single file (S3 target)                             |
 | Completeness check | No                                                       | safetensors headers, shards, GGUF magic and splits, tokenizer   |
 | Resume             | Starts over                                              | Skips files already present and correct                         |
-| PVC target         | No                                                       | Planned for v0.2, marked as model storage for the dashboard     |
+| PVC target         | No                                                       | Yes (preview), marked as model storage for the dashboard        |
 | Who may import     | Model Registry users                                     | Kubernetes RBAC in the project                                  |
 | OCI / ModelCar     | Yes                                                      | No: register in Model Registry and use its Job                  |
 

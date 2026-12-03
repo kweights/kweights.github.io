@@ -6,9 +6,9 @@ description: What kweights is, what it does today, and what is planned.
 kweights loads Hugging Face models into Kubernetes and OpenShift AI, verified and ready to serve.
 
 :::caution[Early development]
-kweights v0.1 is a web app with a Helm chart. The backend, web UI, container image and chart
-exist and pass their tests. The chart has not been tried on a cluster yet. There is no release,
-and the image `ghcr.io/kweights/kweights` is not published yet.
+kweights v0.1 is a web app with a Helm chart. The backend, web UI, images and chart exist and
+pass their tests. The `KWeight` resource and its operator are in preview. Nothing has been tried
+on a cluster yet, and there is no release.
 :::
 
 ## The problem
@@ -44,8 +44,8 @@ Who may import where is decided by the cluster's own RBAC.
 | File selection, completeness checks, provenance file, deploy hint          | v0.1             |
 | Background jobs that survive browser close and restarts                    | v0.1             |
 | Helm chart, Prometheus metrics                                             | v0.1             |
-| `KWeight` custom resource and operator (`oc get kweights`)                 | Planned for v0.2 |
-| PVC targets, marked as model storage for the dashboard                     | Planned for v0.2 |
+| `KWeight` custom resource and operator (`oc get kweights`)                 | Preview (v0.2)   |
+| PVC targets, marked as model storage for the dashboard                     | Preview (v0.2)   |
 | Register imported models in Model Registry                                 | Planned, later   |
 | Install from OperatorHub                                                   | Planned, later   |
 

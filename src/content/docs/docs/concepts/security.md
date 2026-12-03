@@ -25,6 +25,15 @@ description: What kweights stores, what it can reach, and how access is decided.
 The service account may list namespaces, read Secrets and create SubjectAccessReviews.
 Nothing else. `connections.namespaces` limits Secret access to listed namespaces.
 
+With the operator (preview), the web app may also create, patch and delete KWeights, create and
+patch Secrets (tokens typed in the page), and list PVCs. A user also needs `create kweights` in
+the project; the chart adds it to the `edit` and `admin` roles.
+
+The operator may read Secrets, PVCs and pods, patch PVCs (dashboard annotations), manage Jobs,
+and create a ServiceAccount, Role and RoleBinding `kweights-importer` in each project that runs
+an import. That account may only get and patch `kweights/status` in its project. Import Jobs run
+with the `restricted` security context.
+
 ## Web hardening
 
 - A Content Security Policy and HSTS.

@@ -48,7 +48,7 @@ import { related, registryTable } from "../data/related";
               <th scope="row">{r.row}</th>
               <td>{r.registry}</td>
               <td>
-                {r.coming && <span class="tag tag-coming">coming</span>} {r.kweights}
+                {r.tag && <span class="tag tag-coming">{r.tag}</span>} {r.kweights}
               </td>
             </tr>
           ))}

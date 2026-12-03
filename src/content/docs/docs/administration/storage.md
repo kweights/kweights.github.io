@@ -76,7 +76,15 @@ The data volume (`persistence.size`, default 100 GiB) holds the job database and
 area. Only the file in transit is stored, so its size must hold the largest single file of each
 import that runs at the same time (`imports.workers`, default 2).
 
-:::note[Planned for v0.2]
-PVC targets: import into a PersistentVolumeClaim in the project, marked as model storage for
-the dashboard. See the [KWeight resource](/docs/concepts/kweight-resource/).
-:::
+## PVC targets (preview)
+
+With the operator (`operator.enabled=true`), a model can also go to a PersistentVolumeClaim in
+the project: choose **Store in: PVC** on the Import page, or write a
+[KWeight](/docs/concepts/kweight-resource/) with `target.pvc`.
+
+- One model per PVC. A PVC that holds another KWeight's model cannot be chosen.
+- The import runs as a Job in the project that mounts the PVC and writes the files in place.
+  No staging volume is needed.
+- When it is done, the PVC gets the annotations `dashboard.opendatahub.io/model-name` and
+  `dashboard.opendatahub.io/model-path`. The dashboard then offers it under **Deploy model**.
+- A `ReadWriteOnce` PVC that a model server uses can only be mounted on the same node.

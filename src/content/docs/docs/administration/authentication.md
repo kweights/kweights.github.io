@@ -52,10 +52,35 @@ the cluster uses in its RoleBindings.
 
 ### Provider notes
 
-- **Keycloak**: add a "Group Membership" mapper to the client, with the claim name `groups`.
-- **Microsoft Entra ID**: the `groups` claim holds group object IDs unless you configure
-  otherwise. Your RoleBindings must use the same values.
-- **Google** and **Okta**: check that the claim you choose holds the name the cluster uses.
+The redirect URI is always `https://<host>/auth/callback`.
+
+**Keycloak**
+
+1. Create a client `kweights`: client authentication on, standard flow on.
+2. Valid redirect URI as above. Post logout redirect URI: `https://<host>/`.
+3. Add a "Group Membership" mapper to the client's dedicated scope, claim name `groups`.
+   Turn "Full group path" off, or keep `OIDC_STRIP_GROUP_SLASH` on.
+4. Issuer: `https://<keycloak>/realms/<realm>`.
+
+**Microsoft Entra ID**
+
+1. Register an application (web) with the redirect URI. Create a client secret.
+2. Issuer: `https://login.microsoftonline.com/<tenant-id>/v2.0`.
+3. `preferred_username` is the UPN (`alice@example.com`). Use the claim the cluster uses.
+4. Add a groups claim under "Token configuration". It holds group object IDs (GUIDs). Use the
+   same values in RoleBindings and `allowedGroups`.
+
+**Google**
+
+1. Create an OAuth client (web application) with the redirect URI.
+2. Issuer: `https://accounts.google.com`. User name claim: `email`.
+3. Google sends no groups. Grant project roles to users, and leave `allowedGroups` empty.
+
+**Okta**
+
+1. Create an OIDC web application with the redirect URI.
+2. Issuer: your authorization server, for example `https://<org>.okta.com/oauth2/default`.
+3. Add a `groups` claim to the ID token, with a filter for the groups that matter.
 
 ## Trusted reverse proxy
 
