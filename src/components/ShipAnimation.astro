@@ -148,16 +148,13 @@ const parts = [
             </li>
           ))}
         </ol>
-        <button type="button" class="btn btn-ghost btn-small js-only" data-ship-replay>
-          Load the ship again
-        </button>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Highlights one part of the picture, and restarts the loading animation.
+  // Highlights one part of the picture.
   const scene = document.querySelector<HTMLElement>("[data-ship]");
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-ship-part]");
   const show = (part?: string) => {
@@ -175,12 +172,6 @@ const parts = [
       pinned = pinned === b.dataset.shipPart ? undefined : b.dataset.shipPart;
       show(pinned);
     });
-  });
-  document.querySelector("[data-ship-replay]")?.addEventListener("click", () => {
-    if (!scene) return;
-    scene.classList.add("restart");
-    void scene.offsetWidth; // reflow, so the animations start from the beginning
-    scene.classList.remove("restart");
   });
 </script>
 
@@ -374,10 +365,6 @@ const parts = [
   .ship-scene #pipe-flow {
     animation: kw-flow 0.6s linear infinite;
   }
-  .ship-scene.restart .kw-box,
-  .ship-scene.restart #pipe-flow {
-    animation: none;
-  }
   @media (prefers-reduced-motion: reduce) {
     .ship-scene .kw-box {
       animation: none !important;
@@ -450,7 +437,7 @@ const parts = [
 
   .legend ol {
     list-style: none;
-    margin: 0 0 1.25rem;
+    margin: 0;
     padding: 0;
     display: grid;
     gap: 0.75rem;
