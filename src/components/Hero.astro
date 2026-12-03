@@ -2,7 +2,7 @@
 // Hero: tagline, calls to action, and a "bill of lading" card that replays an import.
 // Without JavaScript the card shows a finished, verified import.
 import Logo from "./Logo.astro";
-import { stories, project, connection } from "../data/hero-stories";
+import { stories, project, targetLabel } from "../data/hero-stories";
 import { formatBytes } from "../scripts/format";
 
 const first = stories[0]!;
@@ -21,9 +21,9 @@ const first = stories[0]!;
         <em>verified and ready to serve.</em>
       </h1>
       <p class="lede">
-        A small service that runs in your cluster. Pick a model and one of your project's S3
-        connections. kweights downloads only the files a model server needs, checks that the model
-        is complete, and tells you what to enter in <strong>Deploy model</strong>.
+        A small service that runs in your cluster. Pick a model and a target in your project: an S3
+        connection or a PVC. kweights downloads only the files a model server needs, checks that the
+        model is complete, and tells you what to enter in <strong>Deploy model</strong>.
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="/docs/">
@@ -59,7 +59,8 @@ const first = stories[0]!;
           <div>
             <dt>To</dt>
             <dd>
-              {project} › {connection} › <span data-hero-folder>{first.folder}</span>/
+              {project} › <span data-hero-target>{targetLabel(first.target)}</span> ›{" "}
+              <span data-hero-folder>{first.folder}</span>/
             </dd>
           </div>
         </dl>
@@ -85,7 +86,10 @@ const first = stories[0]!;
         <div class="m-deploy is-on" data-hero-deploy>
           <span class="m-deploy-label">Deploy model</span>
           <span>
-            connection <b>{connection}</b> · path{" "}
+            <span data-hero-kind>
+              {first.target.kind === "s3" ? "connection" : "cluster storage"}
+            </span>{" "}
+            <b data-hero-name>{first.target.name}</b> · path{" "}
             <b>
               <span data-hero-path>{first.folder}</span>/
             </b>

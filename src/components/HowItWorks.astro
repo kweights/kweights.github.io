@@ -9,7 +9,7 @@ const stages = [
     key: "select",
     node: "Hugging Face",
     title: "Select",
-    text: "Paste a repository id or a huggingface.co link. kweights reads the model card and ticks the files a model server needs. Then you pick a project, one of its S3 connections, and a folder name.",
+    text: "Paste a repository id or a huggingface.co link. kweights reads the model card and ticks the files a model server needs. Then you pick a project, a target in it (an S3 connection or a PVC) and a folder name.",
     points: [
       "Prefers .safetensors over duplicate .bin files.",
       "Skips original/, ONNX, TensorFlow and Flax files.",
@@ -20,18 +20,18 @@ const stages = [
     key: "download",
     node: "kweights",
     title: "Download",
-    text: "A background job in the cluster downloads each file and uploads it to the connection's bucket. Only the file in transit is on the staging volume.",
+    text: "A job in the cluster downloads each file. For an S3 connection it uploads the file to the bucket; only the file in transit is on the staging volume. For a PVC it writes the file in place.",
     points: [
       "Keeps running when the browser is closed.",
       "Downloads resume after network errors.",
-      "Files already in the bucket with the right size are skipped.",
+      "Files already in the target with the right size are skipped.",
     ],
   },
   {
     key: "verify",
-    node: "S3 bucket",
+    node: "S3 or PVC",
     title: "Verify",
-    text: "When the last file is in, kweights checks the folder in the bucket and writes .kweights.json: repository, revision, who imported it and when.",
+    text: "When the last file is in, kweights checks the folder in the bucket or on the PVC, and writes .kweights.json: repository, revision, who imported it and when.",
     points: [
       "config.json readable, weights present and not empty.",
       "Every shard in the index present; safetensors sizes match their headers.",
@@ -42,10 +42,11 @@ const stages = [
     key: "serve",
     node: "Model server",
     title: "Serve",
-    text: "kweights shows the connection and path to enter in OpenShift AI's Deploy model form. The Models page lists every folder in the bucket with its check result.",
+    text: "kweights shows what to enter in OpenShift AI's Deploy model form: the connection and path, or the PVC and path.",
     points: [
+      "A PVC is marked as model storage, so Deploy model offers it.",
+      "The Models page lists every folder in a bucket with its check result.",
       "Safetensors folders suit vLLM; GGUF folders suit llama.cpp runtimes.",
-      "Project admins can delete models from the same page.",
     ],
   },
 ];
@@ -59,7 +60,10 @@ const stages = [
       eyebrow="How it works"
       title="Select. Download. Verify. Serve."
     >
-      <p>kweights runs in the cluster as a small web service. Each import is a background job.</p>
+      <p>
+        kweights runs in the cluster. Each import is a background job, or with the operator a
+        Kubernetes Job in the project.
+      </p>
     </SectionHead>
 
     <div class="how" data-how data-active="all">

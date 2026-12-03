@@ -1,6 +1,6 @@
 // Replays the example imports in the hero card: files one by one, then the checks,
 // then the deploy hint. With reduced motion the card only switches between finished states.
-import { stories, type HeroStory } from "../data/hero-stories";
+import { stories, targetLabel, type HeroStory } from "../data/hero-stories";
 import { el, formatBytes, reducedMotion } from "./format";
 
 const FILE_MS = 1100; // time for the largest file of a story
@@ -15,7 +15,10 @@ export function initHero(): void {
     state: q("[data-hero-state]"),
     repo: q("[data-hero-repo]"),
     access: q("[data-hero-access]"),
+    target: q("[data-hero-target]"),
     folder: q("[data-hero-folder]"),
+    kind: q("[data-hero-kind]"),
+    name: q("[data-hero-name]"),
     path: q("[data-hero-path]"),
     rows: q("[data-hero-rows]"),
     skipped: q("[data-hero-skipped]"),
@@ -47,7 +50,10 @@ export function initHero(): void {
     story = s;
     ui.repo!.textContent = s.repo;
     ui.access!.textContent = s.access;
+    ui.target!.textContent = targetLabel(s.target);
     ui.folder!.textContent = s.folder;
+    ui.kind!.textContent = s.target.kind === "s3" ? "connection" : "cluster storage";
+    ui.name!.textContent = s.target.name;
     ui.path!.textContent = s.folder;
     ui.skipped!.textContent = s.skipped;
     ui.rows!.replaceChildren();

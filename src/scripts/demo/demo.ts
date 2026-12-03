@@ -1,13 +1,21 @@
 // The simulated import: model lookup, file selection, folder name, a fake transfer and the check.
-// Simulated buckets live in memory, so a second import into the same folder skips finished files.
+// Simulated buckets and PVCs live in memory, so a second import into the same folder skips
+// finished files.
 import data from "../../data/demo-models.json";
 import { el, formatBytes, reducedMotion } from "../format";
 import { checkFolder, checkPrefix, parseModelRef, type DemoModel } from "./rules";
 
 const MODELS = data.models as DemoModel[];
-const PROJECTS: Record<string, string[]> = {
-  "team-llm": ["my-s3", "shared-models"],
-  "research-sandbox": ["sandbox-bucket"],
+// Targets per project: S3 connections, and PVCs (cluster storage, with the operator).
+const PROJECTS: Record<string, { s3: string[]; pvc: string[] }> = {
+  "team-llm": { s3: ["my-s3", "shared-models"], pvc: ["qwen-models", "glm-models"] },
+  "research-sandbox": { s3: ["sandbox-bucket"], pvc: ["sandbox-pvc"] },
+};
+type TargetKind = "s3" | "pvc";
+/** "s3:my-s3" -> { kind: "s3", name: "my-s3" } */
+const parseTarget = (value: string) => {
+  const [kind, name] = value.split(":") as [TargetKind, string];
+  return { kind, name };
 };
 const JOB_SECONDS = 9; // a whole simulated import takes about this long
 
@@ -21,7 +29,7 @@ interface JobFile {
 interface Job {
   model: DemoModel;
   project: string;
-  conn: string;
+  conn: string; // "s3:<connection>" or "pvc:<claim>"
   prefix: string;
   files: JobFile[];
   state: "queued" | "running" | "done" | "cancelled";
@@ -45,6 +53,8 @@ export function initDemo(): void {
     total: $("total"),
     project: $<HTMLSelectElement>("project"),
     conn: $<HTMLSelectElement>("conn"),
+    connMsg: $("conn-msg"),
+    prefixLabel: $("prefix-label"),
     prefix: $<HTMLInputElement>("prefix"),
     prefixMsg: $("prefix-msg"),
     start: $<HTMLButtonElement>("start"),
@@ -60,6 +70,7 @@ export function initDemo(): void {
     deploy: $("deploy"),
     deployTitle: $("deploy-title"),
     depProject: $("dep-project"),
+    depKind: $("dep-kind"),
     depConn: $("dep-conn"),
     depPath: $("dep-path"),
     live: $("live"),
@@ -67,7 +78,8 @@ export function initDemo(): void {
   if (Object.values(ui).some((x) => !x)) return;
   const presets = [...root.querySelectorAll<HTMLButtonElement>("[data-demo-preset]")];
 
-  const buckets = new Map<string, Map<string, number>>(); // "project/conn" -> key -> size
+  const buckets = new Map<string, Map<string, number>>(); // "project/target" -> key -> size
+  const pvcModels = new Map<string, string>(); // "project/pvc:<claim>" -> the folder of its model
   let model: DemoModel | null = null;
   let selected = new Set<string>();
   let typedPrefix: string | null = null;
@@ -87,10 +99,20 @@ export function initDemo(): void {
     window.setTimeout(() => (ui.live.textContent = text), 50);
   };
 
-  // ---------- Project and connection ----------
+  // ---------- Project and target ----------
   for (const p of Object.keys(PROJECTS)) ui.project.append(new Option(p, p));
   function fillConnections() {
-    ui.conn.replaceChildren(...PROJECTS[ui.project.value]!.map((c) => new Option(c, c)));
+    const targets = PROJECTS[ui.project.value]!;
+    const group = (label: string, kind: TargetKind, names: string[]) => {
+      const g = document.createElement("optgroup");
+      g.label = label;
+      g.append(...names.map((n) => new Option(n, `${kind}:${n}`)));
+      return g;
+    };
+    ui.conn.replaceChildren(
+      group("S3 connections", "s3", targets.s3),
+      group("PVCs (with the operator)", "pvc", targets.pvc),
+    );
   }
   fillConnections();
 
@@ -153,7 +175,10 @@ export function initDemo(): void {
     const chosen = model.files.filter((f) => selected.has(f.p));
     const size = chosen.reduce((s, f) => s + f.s, 0);
     const largest = chosen.reduce((s, f) => Math.max(s, f.s), 0);
-    ui.total.textContent = `${chosen.length} of ${model.files.length} files · ${formatBytes(size)} · staging needs ${formatBytes(largest)}`;
+    const staging = ui.conn.value.startsWith("s3:")
+      ? ` · staging needs ${formatBytes(largest)}`
+      : "";
+    ui.total.textContent = `${chosen.length} of ${model.files.length} files · ${formatBytes(size)}${staging}`;
     if (typedPrefix === null) ui.prefix.value = suggestedPrefix();
 
     let problem = "";
@@ -165,11 +190,17 @@ export function initDemo(): void {
       problem = (e as Error).message;
     }
     const quants = chosenQuants();
+    const target = parseTarget(ui.conn.value);
+    const toPvc = target.kind === "pvc";
     if (!problem) {
       const exists = [...bucket(ui.project.value, ui.conn.value).keys()].some((k) =>
         k.startsWith(`${prefix}/`),
       );
-      if (running() && job!.prefix === prefix) problem = "An import into this folder is running.";
+      const held = toPvc ? pvcModels.get(`${ui.project.value}/${ui.conn.value}`) : undefined;
+      if (running() && job!.prefix === prefix && job!.conn === ui.conn.value)
+        problem = "An import into this folder is running.";
+      else if (held && held !== prefix)
+        problem = `This PVC already holds a model in ${held}/. One model per PVC: use that folder or another PVC.`;
       else if (exists)
         warning =
           "This folder exists: files with the same name and size are skipped, others are overwritten.";
@@ -179,7 +210,11 @@ export function initDemo(): void {
     ui.prefixMsg.textContent = problem || warning || `New folder: ${prefix}/`;
     ui.prefixMsg.className = problem ? "is-error" : warning ? "is-warn" : "";
     ui.start.disabled = !!problem || chosen.length === 0 || running();
-    ui.start.textContent = `Import into ${ui.conn.value}`;
+    ui.start.textContent = `Import into ${toPvc ? "PVC " : ""}${target.name}`;
+    ui.prefixLabel.textContent = toPvc ? "Folder on the PVC" : "Folder in the bucket";
+    ui.connMsg.textContent = toPvc
+      ? "Files are written in place. When the import is done, the PVC is marked as model storage."
+      : "Files go through a staging volume, one at a time, then into the bucket.";
   }
 
   function lookup(value: string) {
@@ -219,6 +254,7 @@ export function initDemo(): void {
         .map((f) => ({ p: f.p, s: f.s, state: "waiting", done: 0 })),
       state: "queued",
     };
+    if (ui.conn.value.startsWith("pvc:")) pvcModels.set(`${job.project}/${job.conn}`, prefix);
     ui.job.hidden = false;
     ui.result.hidden = true;
     say(`Import of ${model.repo} started`);
@@ -250,7 +286,7 @@ export function initDemo(): void {
     for (const f of job.files) {
       if (f.state === "done" || f.state === "skipped") continue;
       if (f.state === "waiting" && store.get(`${job.prefix}/${f.p}`) === f.s) {
-        f.state = "skipped"; // already in the bucket with the right size
+        f.state = "skipped"; // already in the target with the right size
         continue;
       }
       const step = Math.min(budget, f.s * 2 - f.done);
@@ -277,13 +313,15 @@ export function initDemo(): void {
     ui.state.dataset.state = job.state;
     ui.state.textContent = job.state;
     const current = job.files.find((f) => f.state === "downloading" || f.state === "uploading");
-    const where = `${job.project} · ${job.conn} · ${job.prefix}/`;
+    const writing = job.conn.startsWith("pvc:") ? "Writing" : "Uploading";
+    const t = parseTarget(job.conn);
+    const where = `${job.project} · ${t.kind === "s3" ? "S3" : "PVC"} ${t.name} · ${job.prefix}/`;
     const skipped = job.files.filter((f) => f.state === "skipped").length;
     let line = `${formatBytes(moved)} of ${formatBytes(total)} · ${finished} of ${job.files.length} files`;
-    if (skipped) line += ` (${skipped} skipped: already in the bucket)`;
+    if (skipped) line += ` (${skipped} skipped: already in the target)`;
     if (current) {
       const pct = Math.round(((current.done % current.s) / current.s) * 100);
-      line += ` · ${current.state === "downloading" ? "Downloading" : "Uploading"} ${current.p} (${pct}%)`;
+      line += ` · ${current.state === "downloading" ? "Downloading" : writing} ${current.p} (${pct}%)`;
     }
     ui.jobMsg.textContent = `${where}\n${line}`;
   }
@@ -319,8 +357,10 @@ export function initDemo(): void {
     );
     ui.deploy.hidden = check.status === "FAIL";
     ui.deployTitle.hidden = ui.deploy.hidden;
+    const t = parseTarget(job.conn);
     ui.depProject.textContent = job.project;
-    ui.depConn.textContent = job.conn;
+    ui.depKind.textContent = t.kind === "s3" ? "Connection" : "Cluster storage (PVC)";
+    ui.depConn.textContent = t.name;
     ui.depPath.textContent = job.prefix;
     ui.cancel.hidden = true;
     say(`Import done. ${ui.resultTitle.textContent}`);
@@ -358,7 +398,7 @@ export function initDemo(): void {
     if (!job || !running()) return;
     job.state = "cancelled";
     cancelAnimationFrame(raf);
-    // A partly transferred file starts again; finished files stay in the bucket.
+    // A partly transferred file starts again; finished files stay in the target.
     job.files.forEach((f) => {
       if (f.state === "downloading" || f.state === "uploading") {
         f.state = "waiting";
@@ -369,13 +409,13 @@ export function initDemo(): void {
     ui.resume.hidden = false;
     render();
     update();
-    say("Import cancelled. Resume skips the files that are already in the bucket.");
+    say("Import cancelled. Resume skips the files that are already in the target.");
   });
   ui.resume.addEventListener("click", () => {
     if (!job) return;
     job.files.forEach((f) => {
       if (f.state === "done") {
-        f.state = "waiting"; // the next run sees them in the bucket and skips them
+        f.state = "waiting"; // the next run sees them in the target and skips them
         f.done = 0;
       }
     });

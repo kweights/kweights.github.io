@@ -9,9 +9,10 @@ import data from "../data/demo-models.json";
   <div class="wrap">
     <SectionHead id="demo-title" number="03" eyebrow="Try it" title="Run a simulated import.">
       <p>
-        Real file names and sizes from Hugging Face, ticked by kweights' own selection rules. Untick
-        a shard and watch the check catch it. Import twice and watch finished files get skipped. The
-        transfer runs in your browser: nothing is downloaded and nothing is sent anywhere.
+        Real file names and sizes from Hugging Face, ticked by kweights' own selection rules. Pick
+        an S3 connection or a PVC as the target. Untick a shard and watch the check catch it. Import
+        twice and watch finished files get skipped. The transfer runs in your browser: nothing is
+        downloaded and nothing is sent anywhere.
       </p>
     </SectionHead>
 
@@ -92,11 +93,14 @@ import data from "../data/demo-models.json";
               <select id="demo-project" data-demo-project></select>
             </div>
             <div class="field">
-              <label for="demo-conn">S3 connection</label>
+              <label for="demo-conn">Target: S3 connection or PVC</label>
               <select id="demo-conn" data-demo-conn></select>
+              <small data-demo-conn-msg></small>
             </div>
             <div class="field">
-              <label for="demo-prefix">Folder in the bucket</label>
+              <label for="demo-prefix" data-demo-prefix-label>
+                Folder in the bucket
+              </label>
               <input id="demo-prefix" data-demo-prefix spellcheck="false" autocomplete="off" />
               <small data-demo-prefix-msg></small>
             </div>
@@ -130,7 +134,7 @@ import data from "../data/demo-models.json";
                 <dl class="deploy" data-demo-deploy hidden>
                   <dt>Project</dt>
                   <dd data-demo-dep-project></dd>
-                  <dt>Connection</dt>
+                  <dt data-demo-dep-kind>Connection</dt>
                   <dd data-demo-dep-conn></dd>
                   <dt>Path</dt>
                   <dd data-demo-dep-path></dd>

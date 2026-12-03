@@ -1,6 +1,6 @@
 ---
 title: Your first import
-description: Import a small public model into an S3 connection and deploy it.
+description: Import a small public model into an S3 connection or a PVC, and deploy it.
 ---
 
 This walk-through imports a small public model. It takes a few minutes.
@@ -8,9 +8,12 @@ This walk-through imports a small public model. It takes a few minutes.
 ## Before you start
 
 - kweights is [installed](/docs/getting-started/installation/) and you can open its route.
-- You have a data science project in OpenShift AI with an S3 connection.
-  Add one in the dashboard: open the project, then **Connections**, then **Add connection**,
-  type **S3 compatible object storage**.
+- You have a data science project in OpenShift AI with a place for the model:
+  - an S3 connection. Add one in the dashboard: open the project, then **Connections**, then
+    **Add connection**, type **S3 compatible object storage**;
+  - or, when the [operator](/docs/concepts/kweight-resource/) is on, an empty PVC. Add one in
+    the dashboard: open the project, then **Cluster storage**, then **Add cluster storage**.
+    Give it more space than the model needs.
 - You have the `edit` or `admin` role in that project.
 
 ## 1. Sign in
@@ -28,24 +31,37 @@ The files a model server needs are ticked.
 
 ## 3. Choose the target
 
-1. Pick the **Project** and the **S3 connection**.
-2. Keep the suggested **Folder in the bucket**, `qwen2.5-0.5b-instruct`, or type another one.
-3. Choose **Import into** _your connection_.
+1. Pick the **Project**.
+2. With the operator, **Store in** offers **S3 connection** or **PVC**. Without it, kweights
+   stores models in S3 connections only.
+3. Pick the **S3 connection** or the **PVC**.
+4. Keep the suggested folder, `qwen2.5-0.5b-instruct`, or type another one.
+5. Choose **Import into** _your connection_ (or _PVC_).
 
 The **Activity** page opens and shows the job.
 
 ## 4. Wait for the check
 
-The job downloads each file, uploads it, and moves to the next one.
-When all files are in the bucket, kweights checks the folder.
+The job downloads each file, uploads it to the bucket or writes it to the PVC, and moves to the
+next one. When all files are there, kweights checks the folder.
 A finished job says **Check passed: the model is complete.**
 
 ## 5. Deploy
+
+From an S3 connection:
 
 1. Open the **Models** page and expand the folder.
 2. The **Deploy in OpenShift AI** box shows the project, connection and path.
 3. In the OpenShift AI dashboard, open the project, choose **Deploy model**, pick that
    connection and enter that path.
+
+From a PVC:
+
+1. kweights has marked the PVC as model storage.
+2. In the OpenShift AI dashboard, open the project and choose **Deploy model**.
+3. For the model location, pick the PVC under cluster storage. The path is the folder you chose.
+
+[Deploy an imported model](/docs/user-guides/deploy/) has the details.
 
 ## Next steps
 

@@ -9,19 +9,19 @@ const parts = [
     key: "ship",
     n: "1",
     title: "The ship is your cluster",
-    text: "Kubernetes or OpenShift AI, with its projects, S3 connections and RBAC.",
+    text: "Kubernetes or OpenShift AI, with its projects, S3 connections, PVCs and RBAC.",
   },
   {
     key: "pipe",
     n: "2",
     title: "The pipe is kweights",
-    text: "It selects the files, downloads them, uploads them and checks the result.",
+    text: "It selects the files, downloads them, writes them to S3 or a PVC, and checks the result.",
   },
   {
     key: "boxes",
     n: "3",
     title: "The boxes are the models",
-    text: "Weights, config and tokenizer, packed into one folder per model and checked on arrival.",
+    text: "Weights, config and tokenizer: one folder per model in a bucket, or one model per PVC. Checked on arrival.",
   },
 ];
 ---

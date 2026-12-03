@@ -23,13 +23,14 @@ A missing file only shows up when the model server fails to start.
 kweights is a small web service that runs in the cluster.
 
 1. **Select.** You paste a Hugging Face repository id or link. kweights reads the model card
-   and ticks the files a model server needs. You pick a project, one of its S3 connections,
-   and a folder.
-2. **Download.** A background job downloads each file and uploads it to the connection's
-   bucket. It keeps running when you close the browser.
+   and ticks the files a model server needs. You pick a project, a target in it, and a folder.
+   The target is one of the project's S3 connections, or a PVC (cluster storage).
+2. **Download.** A background job downloads each file. It uploads it to the connection's
+   bucket, or writes it to the PVC. It keeps running when you close the browser.
 3. **Verify.** kweights checks that the model folder is complete and records where it came from.
-4. **Serve.** kweights shows the connection and path to enter in OpenShift AI's
-   **Deploy model** form.
+4. **Serve.** kweights shows what to enter in OpenShift AI's **Deploy model** form: the
+   connection and path, or the PVC and path. A PVC is marked as model storage, so the form
+   offers it.
 
 Who may import where is decided by the cluster's own RBAC.
 

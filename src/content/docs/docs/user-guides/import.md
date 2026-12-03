@@ -3,8 +3,12 @@ title: Import a model
 description: Look up a Hugging Face model, choose the files and the target, and start an import.
 ---
 
-The **Import** page takes a Hugging Face model to one of your project's S3 connections, or,
-with the operator, to one of its PVCs.
+The **Import** page takes a Hugging Face model to a target in one of your data science
+projects:
+
+- an **S3 connection**: kweights uploads the files to the connection's bucket;
+- a **PVC** (cluster storage), when the [operator](/docs/concepts/kweight-resource/) is on:
+  the files are written in place, and the PVC is marked as model storage.
 
 ## Look up the model
 
@@ -63,14 +67,16 @@ Then enter a Hugging Face token in **Hugging Face token** before **Look up**.
 
 1. **Project**: the data science projects where you may import. See
    [access and permissions](/docs/administration/access/).
-2. **S3 connection**: the S3 connections of that project, as the OpenShift AI dashboard shows
+2. **Store in** (with the operator): **S3 connection** or **PVC**. Without the operator,
+   kweights stores models in S3 connections only.
+3. **S3 connection**: the S3 connections of that project, as the OpenShift AI dashboard shows
    them. With one shared bucket there is a single choice.
-3. **Store in** (with the operator only): **S3 connection** or **PVC**. A PVC holds one model;
-   see [PVC targets](/docs/administration/storage/#pvc-targets-preview).
-4. **Folder in the bucket** (or on the PVC): suggested from the model name. Lower-case letters, digits, `.`, `_`
-   and `-`, up to 4 levels separated by `/`.
+   Or **PVC (cluster storage)**: the PVCs of that project. A PVC holds one model. A PVC that
+   holds another model cannot be chosen. See [PVC targets](/docs/administration/storage/#pvc-targets).
+4. **Folder in the bucket** or **Folder on the PVC**: suggested from the model name.
+   Lower-case letters, digits, `.`, `_` and `-`, up to 4 levels separated by `/`.
 
-Under the folder, kweights tells you:
+Under the folder, kweights tells you (for an S3 connection):
 
 - **New folder**: nothing is there yet.
 - **This folder exists**: files with the same name and size are skipped, others are overwritten.

@@ -1,9 +1,10 @@
 ---
 title: Where models are stored
-description: Project S3 connections, one shared bucket, certificates and proxies.
+description: Project S3 connections, PVCs, one shared bucket, certificates and proxies.
 ---
 
-kweights writes models to S3. It has two sources of buckets.
+kweights writes models to an S3 bucket or, with the operator, to a PVC. Buckets come from two
+sources: the projects' S3 connections, or one shared bucket.
 
 ## Project connections (default)
 
@@ -76,11 +77,11 @@ The data volume (`persistence.size`, default 100 GiB) holds the job database and
 area. Only the file in transit is stored, so its size must hold the largest single file of each
 import that runs at the same time (`imports.workers`, default 2).
 
-## PVC targets (preview)
+## PVC targets
 
 With the operator (`operator.enabled=true`), a model can also go to a PersistentVolumeClaim in
-the project: choose **Store in: PVC** on the Import page, or write a
-[KWeight](/docs/concepts/kweight-resource/) with `target.pvc`.
+the project, what the OpenShift AI dashboard calls cluster storage. Choose **Store in: PVC** on
+the Import page, or write a [KWeight](/docs/concepts/kweight-resource/) with `target.pvc`.
 
 - One model per PVC. A PVC that holds another KWeight's model cannot be chosen.
 - The import runs as a Job in the project that mounts the PVC and writes the files in place.

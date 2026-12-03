@@ -50,6 +50,12 @@ For a GGUF model:
 Only project admins see this button: users who may `create rolebindings` in the project.
 With one shared bucket, members of `adminGroups` may delete.
 
+## Models on PVCs
+
+The Models page browses S3 connections. Models on PVCs are not listed here: the web app does
+not mount PVCs. List them with `oc get kweights -n <project>`. Each KWeight shows its target,
+size and phase.
+
 ## Large buckets
 
 kweights lists at most `MAX_LISTED_OBJECTS` objects per bucket (100,000 by default).

@@ -8,6 +8,11 @@ const questions = [
     then: "List its S3 connections, import into them, check models. The edit and admin roles.",
   },
   {
+    q: "May the user create kweights in the project?",
+    rbac: "verb create · resource kweights",
+    then: "With the operator: import into an S3 connection or a PVC. The chart adds this to the edit and admin roles.",
+  },
+  {
     q: "May the user create rolebindings in the project?",
     rbac: "verb create · resource rolebindings",
     then: "Also delete models. Project admins.",

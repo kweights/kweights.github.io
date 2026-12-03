@@ -6,11 +6,17 @@ export interface HeroRow {
   bytes: number;
 }
 
+export interface HeroTarget {
+  kind: "s3" | "pvc";
+  name: string; // the S3 connection or the PVC
+}
+
 export interface HeroStory {
   id: string;
   chip: string;
   repo: string;
   access: string;
+  target: HeroTarget;
   folder: string;
   rows: HeroRow[];
   skipped: string;
@@ -18,7 +24,9 @@ export interface HeroStory {
 }
 
 export const project = "team-llm";
-export const connection = "my-s3";
+
+/** "S3 my-s3" or "PVC qwen-models", as the route line of the card shows it. */
+export const targetLabel = (t: HeroTarget): string => `${t.kind === "s3" ? "S3" : "PVC"} ${t.name}`;
 
 export const stories: HeroStory[] = [
   {
@@ -26,6 +34,7 @@ export const stories: HeroStory[] = [
     chip: "Safetensors",
     repo: "Qwen/Qwen2.5-7B-Instruct",
     access: "public",
+    target: { kind: "s3", name: "my-s3" },
     folder: "qwen2.5-7b-instruct",
     rows: [
       { name: "config.json", bytes: 663 },
@@ -49,6 +58,7 @@ export const stories: HeroStory[] = [
     chip: "GGUF",
     repo: "bartowski/Qwen2.5-7B-Instruct-GGUF",
     access: "public",
+    target: { kind: "pvc", name: "qwen-models" },
     folder: "qwen2.5-7b-instruct-gguf-q4_k_m",
     rows: [
       { name: "README.md", bytes: 10166 },
@@ -62,6 +72,7 @@ export const stories: HeroStory[] = [
     chip: "Gated",
     repo: "meta-llama/Llama-3.1-8B-Instruct",
     access: "gated · token in memory only",
+    target: { kind: "s3", name: "my-s3" },
     folder: "llama-3.1-8b-instruct",
     rows: [
       { name: "config.json", bytes: 855 },

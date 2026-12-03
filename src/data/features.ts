@@ -10,8 +10,8 @@ export interface Feature {
 
 export const features: Feature[] = [
   {
-    title: "Uses your OpenShift AI connections",
-    text: "Lists the S3 connections of the data science projects you can edit, the same ones the dashboard shows. Or one bucket set by the administrator.",
+    title: "Uses your OpenShift AI connections and storage",
+    text: "Lists the S3 connections of the data science projects you can edit, the same ones the dashboard shows, and with the operator their PVCs. Or one bucket set by the administrator.",
     status: "today",
   },
   {
@@ -41,7 +41,7 @@ export const features: Feature[] = [
   },
   {
     title: "Provenance and deploy hint",
-    text: "Each folder gets .kweights.json: repository, revision, who imported it and when. The Models page shows the connection and path for Deploy model.",
+    text: "Each folder gets .kweights.json: repository, revision, who imported it and when. kweights shows what to pick in Deploy model: connection and path, or PVC and path.",
     status: "today",
   },
   {
@@ -61,7 +61,7 @@ export const features: Feature[] = [
   },
   {
     title: "PVC targets",
-    text: "Import into a PersistentVolumeClaim, from the web page or a KWeight. The PVC is marked as model storage, so the OpenShift AI dashboard offers it in Deploy model.",
+    text: "Import into a PersistentVolumeClaim (cluster storage) in the project. Files are written in place, one model per PVC. The PVC is marked as model storage, so the OpenShift AI dashboard offers it in Deploy model.",
     status: "preview",
   },
 ];
