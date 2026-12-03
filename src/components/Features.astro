@@ -1,0 +1,95 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { features } from "../data/features";
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <SectionHead id="features-title" number="05" eyebrow="Features" title="What is in the box.">
+      <p>
+        One service for the whole cluster, built on what OpenShift AI already has: projects, S3
+        connections and RBAC.
+      </p>
+    </SectionHead>
+    <ul class="cards">
+      {features.map((f, i) => (
+        <li class:list={["card", { "is-coming": f.status === "coming" }]}>
+          <div class="card-top">
+            <span class="code">F-{String(i + 1).padStart(2, "0")}</span>
+            {f.status === "today" ? (
+              <span class="tag tag-today">v0.1</span>
+            ) : (
+              <span class="tag tag-coming">coming in v0.2</span>
+            )}
+          </div>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    position: relative;
+  }
+
+  .card::before {
+    /* the amber "label" of a crate */
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    top: -1px;
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--amber);
+  }
+
+  .card.is-coming {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .card.is-coming::before {
+    background: var(--line-strong);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+</style>

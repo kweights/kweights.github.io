@@ -1,0 +1,88 @@
+/* Design tokens from the kweights brand (brand/README.md in the main repository).
+   Ink = the cluster, teal = kweights, amber = the models.
+   Dark is the default; [data-theme="light"] on <html> switches to the light palette. */
+
+:root {
+  /* Brand constants */
+  --brand-ink: #14233c;
+  --brand-teal: #0e7c86;
+  --brand-teal-dark: #1c9ca3;
+  --brand-teal-text: #3cc3c3;
+  --brand-deep-teal: #0a5d65;
+  --brand-amber: #f5a524;
+  --brand-night: #0d1522;
+
+  /* Dark palette (default) */
+  --bg: #0d1522;
+  --bg-alt: #101b2b;
+  --surface: #142235;
+  --surface-2: #1a2a40;
+  --line: #26384f;
+  --line-strong: #3a5170;
+  --text: #e6edf5;
+  --text-muted: #a3b3c7;
+  --accent: #3cc3c3; /* links, focus, highlights */
+  --accent-fill: #0e7c86; /* button backgrounds (white text: 4.9:1) */
+  --accent-fill-hover: #0a5d65;
+  --accent-soft: rgb(28 156 163 / 0.16);
+  --amber: #f5a524;
+  --amber-text: #f5a524;
+  --amber-soft: rgb(245 165 36 / 0.14);
+  --ok: #4ccf8f;
+  --warn: #f5a524;
+  --bad: #ff8a7a;
+  --code-bg: #0a111c;
+  --shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+
+  /* Logo variables (the brand SVGs use these names) */
+  --kw-ship: #e6edf5;
+  --kw-pipe: #1c9ca3;
+  --kw-joint: #3cc3c3;
+  --kw-box: #f5a524;
+  --kw-word: #e6edf5;
+  --kw-k: #3cc3c3;
+
+  /* Type and layout */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans",
+    Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono",
+    monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --wrap: 1180px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-alt: #f4f7fa;
+  --surface: #ffffff;
+  --surface-2: #eef3f7;
+  --line: #d6dee8;
+  --line-strong: #b4c2d3;
+  --text: #14233c;
+  --text-muted: #4a5b72;
+  --accent: #0e7c86;
+  --accent-fill: #0e7c86;
+  --accent-fill-hover: #0a5d65;
+  --accent-soft: rgb(14 124 134 / 0.1);
+  --amber-text: #8a5300; /* amber is never body text on white; this darker tone passes AA */
+  --amber-soft: rgb(245 165 36 / 0.16);
+  --ok: #1b7a4b;
+  --warn: #8a5300;
+  --bad: #b42318;
+  --code-bg: #f4f7fa;
+  --shadow: 0 18px 40px rgb(20 35 60 / 0.12);
+
+  --kw-ship: #14233c;
+  --kw-pipe: #0e7c86;
+  --kw-joint: #0a5d65;
+  --kw-word: #14233c;
+  --kw-k: #0e7c86;
+
+  color-scheme: light;
+}

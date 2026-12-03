@@ -1,0 +1,327 @@
+---
+// "How it works": four stages. While the steps scroll by, the pipeline on the side follows.
+// Without JavaScript every stage is shown as active.
+import SectionHead from "./SectionHead.astro";
+import Logo from "./Logo.astro";
+
+const stages = [
+  {
+    key: "select",
+    node: "Hugging Face",
+    title: "Select",
+    text: "Paste a repository id or a huggingface.co link. kweights reads the model card and ticks the files a model server needs. Then you pick a project, one of its S3 connections, and a folder name.",
+    points: [
+      "Prefers .safetensors over duplicate .bin files.",
+      "Skips original/, ONNX, TensorFlow and Flax files.",
+      "GGUF: one quantization (Q4_K_M first), plus helper files.",
+    ],
+  },
+  {
+    key: "download",
+    node: "kweights",
+    title: "Download",
+    text: "A background job in the cluster downloads each file and uploads it to the connection's bucket. Only the file in transit is on the staging volume.",
+    points: [
+      "Keeps running when the browser is closed.",
+      "Downloads resume after network errors.",
+      "Files already in the bucket with the right size are skipped.",
+    ],
+  },
+  {
+    key: "verify",
+    node: "S3 bucket",
+    title: "Verify",
+    text: "When the last file is in, kweights checks the folder in the bucket and writes .kweights.json: repository, revision, who imported it and when.",
+    points: [
+      "config.json readable, weights present and not empty.",
+      "Every shard in the index present; safetensors sizes match their headers.",
+      "GGUF magic bytes and split parts; tokenizer files.",
+    ],
+  },
+  {
+    key: "serve",
+    node: "Model server",
+    title: "Serve",
+    text: "kweights shows the connection and path to enter in OpenShift AI's Deploy model form. The Models page lists every folder in the bucket with its check result.",
+    points: [
+      "Safetensors folders suit vLLM; GGUF folders suit llama.cpp runtimes.",
+      "Project admins can delete models from the same page.",
+    ],
+  },
+];
+---
+
+<section class="section section-alt" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <SectionHead
+      id="how-title"
+      number="04"
+      eyebrow="How it works"
+      title="Select. Download. Verify. Serve."
+    >
+      <p>kweights runs in the cluster as a small web service. Each import is a background job.</p>
+    </SectionHead>
+
+    <div class="how" data-how data-active="all">
+      <div class="rail-wrap">
+        <div class="rail" aria-hidden="true">
+          <div class="line">
+            <i></i>
+          </div>
+          <ol class="nodes">
+            {stages.map((s, i) => (
+              <li class="node" data-node={s.key}>
+                <span class="dot">
+                  {i === 1 ? <Logo iconOnly label="" class="node-logo" /> : <span>{i + 1}</span>}
+                </span>
+                <span class="node-label">{s.node}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <ol class="steps">
+        {stages.map((s, i) => (
+          <li class="step" data-step={s.key}>
+            <p class="step-num">
+              {String(i + 1).padStart(2, "0")} · {s.node}
+            </p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul>
+              {s.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Marks the step nearest the middle of the screen, and fills the rail as you scroll.
+  const root = document.querySelector<HTMLElement>("[data-how]");
+  const steps = [...document.querySelectorAll<HTMLElement>("[data-step]")];
+  if (root && steps.length) {
+    root.dataset.active = steps[0]!.dataset.step;
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const mid = window.innerHeight * 0.5;
+      let active = steps[0]!;
+      for (const s of steps) if (s.getBoundingClientRect().top < mid) active = s;
+      root.dataset.active = active.dataset.step;
+      steps.forEach((s) => s.classList.toggle("is-active", s === active));
+      const first = steps[0]!.getBoundingClientRect();
+      const last = steps.at(-1)!.getBoundingClientRect();
+      const span = last.top - first.top || 1;
+      const progress = Math.min(1, Math.max(0, (mid - first.top) / span));
+      root.style.setProperty("--progress", progress.toFixed(3));
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>
+
+<style>
+  .how {
+    display: grid;
+    grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    --progress: 1;
+  }
+
+  .rail {
+    position: sticky;
+    top: 6rem;
+    padding: 0.5rem 0;
+  }
+
+  .line {
+    position: absolute;
+    left: 1.5rem;
+    top: 2rem;
+    bottom: 2rem;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .line i {
+    display: block;
+    width: 100%;
+    height: calc(var(--progress) * 100%);
+    background: linear-gradient(var(--kw-pipe), var(--amber));
+  }
+
+  .nodes {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .node {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+
+  .dot {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .dot :global(.node-logo) {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .node-label {
+    font-weight: 600;
+  }
+
+  .how[data-active="all"] .node,
+  .how[data-active="select"] [data-node="select"],
+  .how[data-active="download"] [data-node="download"],
+  .how[data-active="verify"] [data-node="verify"],
+  .how[data-active="serve"] [data-node="serve"] {
+    color: var(--text);
+  }
+
+  .how[data-active="select"] [data-node="select"] .dot,
+  .how[data-active="download"] [data-node="download"] .dot,
+  .how[data-active="verify"] [data-node="verify"] .dot,
+  .how[data-active="serve"] [data-node="serve"] .dot {
+    border-color: var(--amber);
+    transform: scale(1.08);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(3rem, 12vh, 7rem);
+    padding-bottom: 4rem;
+  }
+
+  .step {
+    max-width: 38rem;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--line);
+    transition: border-color 0.3s;
+  }
+
+  .step.is-active {
+    border-left-color: var(--amber);
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .step p {
+    color: var(--text-muted);
+  }
+
+  .step ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .step li::marker {
+    color: var(--amber);
+  }
+
+  @media (max-width: 760px) {
+    .how {
+      grid-template-columns: 1fr;
+    }
+
+    .rail-wrap {
+      position: sticky;
+      top: 4rem;
+      z-index: 2;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0.6rem var(--gutter);
+      background: color-mix(in srgb, var(--bg-alt) 94%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rail {
+      position: relative;
+      top: 0;
+      padding: 0;
+    }
+
+    .line {
+      left: 12.5%;
+      right: 12.5%;
+      top: 1.5rem;
+      bottom: auto;
+      width: auto;
+      height: 4px;
+      margin: -2px 0 0;
+    }
+
+    .line i {
+      width: calc(var(--progress) * 100%);
+      height: 100%;
+      background: linear-gradient(90deg, var(--kw-pipe), var(--amber));
+    }
+
+    .nodes {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+    }
+
+    .node {
+      flex-direction: column;
+      gap: 0.3rem;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .steps {
+      gap: 3rem;
+    }
+  }
+</style>

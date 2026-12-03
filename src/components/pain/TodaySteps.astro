@@ -1,0 +1,223 @@
+---
+// "Today": what users do by hand to get a Hugging Face model served in OpenShift AI.
+// The snippets are realistic but shortened. Sizes are those of meta-llama/Llama-3.1-8B-Instruct.
+import "../../styles/mock.css";
+import Stepper from "../Stepper.astro";
+import MockWindow from "./MockWindow.astro";
+
+const steps = [
+  { title: "Start a workbench to download" },
+  { title: "Install the tools" },
+  { title: "Download into the workbench" },
+  { title: "Upload with a boto3 script" },
+  { title: "Deploy, and guess the path" },
+  { title: "Check what is in the bucket" },
+  { title: "Serve, and crash" },
+];
+
+// Code is HTML (span classes for colour), kept here so braces need no escaping in the markup.
+const pip = `<span class="mk-c">(app-root) $</span> pip install huggingface_hub boto3
+Collecting huggingface_hub
+Collecting boto3
+  ...
+Successfully installed boto3 botocore hf-xet huggingface_hub jmespath s3transfer`;
+
+const download = `<span class="mk-k">from</span> huggingface_hub <span class="mk-k">import</span> snapshot_download
+
+HF_TOKEN = <span class="mk-s">"hf_kQ3...pasted...Zt"</span>   <span class="mk-c"># now saved in the .ipynb</span>
+snapshot_download(<span class="mk-s">"meta-llama/Llama-3.1-8B-Instruct"</span>,
+                  local_dir=<span class="mk-s">"llama"</span>, token=HF_TOKEN)`;
+
+const downloadOut = `Fetching 17 files:  71%|███████   | 12/17
+consolidated.00.pth:  38%|███▊      | 6.10G/16.1G
+<span class="mk-err">OSError: [Errno 28] No space left on device</span>`;
+
+const upload = `<span class="mk-k">import</span> boto3, os
+<span class="mk-k">from</span> botocore.config <span class="mk-k">import</span> Config
+
+s3 = boto3.client(<span class="mk-s">"s3"</span>, endpoint_url=<span class="mk-s">"https://s3.openshift-storage.svc"</span>,
+    aws_access_key_id=<span class="mk-s">"Xk2...copied..."</span>,
+    aws_secret_access_key=<span class="mk-s">"9fQ...copied..."</span>,
+    config=Config(s3={<span class="mk-s">"addressing_style"</span>: <span class="mk-s">"path"</span>}), verify=<span class="mk-k">False</span>)
+
+<span class="mk-k">for</span> name <span class="mk-k">in</span> os.listdir(<span class="mk-s">"llama"</span>):
+    s3.upload_file(<span class="mk-s">f"llama/{name}"</span>, <span class="mk-s">"models"</span>, <span class="mk-s">f"llama-3.1-8b/{name}"</span>)`;
+
+const uploadOut = `<span class="mk-warn">Kernel Restarting</span>
+The kernel appears to have died. It will restart automatically.`;
+
+const ls = `<span class="mk-c">$</span> aws s3 ls s3://models/ --endpoint-url https://s3.openshift-storage.svc
+                           PRE granite-test/
+                           PRE llama-3.1-8b/
+                           PRE llama3-8b-instruct/
+                           PRE mistral-7b-old/
+                           PRE qwen/
+<span class="mk-c">$</span> aws s3 ls s3://models/llama-3.1-8b/ ...
+2026-12-01 14:02         855 config.json
+2026-12-01 14:02         184 generation_config.json
+2026-12-01 14:09  4976698672 model-00001-of-00004.safetensors
+2026-12-01 14:16  4999802720 model-00002-of-00004.safetensors
+2026-12-01 14:31       23950 model.safetensors.index.json
+<span class="mk-c"># shard 3? shard 4? tokenizer? who copied mistral-7b-old, and is it complete?</span>`;
+
+const crash = `<span class="mk-c">$</span> oc get pods -n team-llm
+NAME                                  READY   STATUS             RESTARTS
+llama-predictor-6d9f7c8b5-x2kq7       0/1     <span class="mk-err">CrashLoopBackOff</span>   4
+
+<span class="mk-c">$</span> oc logs llama-predictor-6d9f7c8b5-x2kq7
+INFO  Starting to load model /mnt/models...
+<span class="mk-err">ERROR</span> Engine core initialization failed
+<span class="mk-err">FileNotFoundError:</span> /mnt/models/model-00003-of-00004.safetensors
+      listed in model.safetensors.index.json, not found`;
+---
+
+<Stepper id="today" label="Today, by hand" steps={steps}>
+  <div slot="step-0">
+    <p class="mk-lead">
+      There is no import button. So you create a workbench, a notebook pod with a volume, only to
+      have somewhere to run a download.
+    </p>
+    <MockWindow kind="dashboard" title="Data science project › team-llm › Create workbench">
+      <div class="mk-form">
+        <div class="mk-row">
+          <span class="mk-label">Name</span>
+          <span class="mk-field">download-llama</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Workbench image</span>
+          <span class="mk-field is-select">Jupyter | Minimal | CPU | Python 3.12</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Container size</span>
+          <span class="mk-field is-select">Small</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Cluster storage</span>
+          <span class="mk-field is-warn">20 GiB</span>
+          <span class="mk-help">The default size. Enough for a notebook, not for a model.</span>
+        </div>
+        <div class="mk-buttons">
+          <span class="mk-btn">Create workbench</span>
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note">
+      <strong>A pod and a volume, kept for hours, only to move files.</strong>
+      Every person who needs a model repeats it in their own project.
+    </p>
+  </div>
+
+  <div slot="step-1">
+    <p class="mk-lead">Open a terminal in the workbench and install the download and S3 tools.</p>
+    <MockWindow kind="terminal" title="Terminal: download-llama">
+      <pre class="mk-code" set:html={pip} />
+    </MockWindow>
+    <p class="mk-note">
+      <strong>Per user, per workbench.</strong>
+      Clusters with restricted internet may not reach PyPI at all.
+    </p>
+  </div>
+
+  <div slot="step-2">
+    <p class="mk-lead">
+      The model is gated, so a Hugging Face token goes into the notebook. Then the download fills
+      the volume.
+    </p>
+    <MockWindow kind="notebook" title="download.ipynb">
+      <div class="mk-cell">
+        <span class="mk-prompt">[3]:</span>
+        <div class="mk-input">
+          <pre class="mk-code" set:html={download} />
+        </div>
+      </div>
+      <div class="mk-cell">
+        <span class="mk-prompt"></span>
+        <div class="mk-output is-error">
+          <pre class="mk-code" set:html={downloadOut} />
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note">
+      <strong>The whole repository: 32.1 GB on a 20 GiB volume.</strong>
+      <code>snapshot_download</code> also fetches <code>original/</code>, a second 16.1 GB copy of
+      the weights that vLLM does not need. The token is now in the notebook file, and maybe in Git.
+    </p>
+  </div>
+
+  <div slot="step-3">
+    <p class="mk-lead">
+      After a bigger volume and a second try, a script copies the files to the bucket. The S3 keys
+      come from the connection, by copy and paste.
+    </p>
+    <MockWindow kind="notebook" title="upload.ipynb">
+      <div class="mk-cell">
+        <span class="mk-prompt">[7]:</span>
+        <div class="mk-input">
+          <pre class="mk-code" set:html={upload} />
+        </div>
+      </div>
+      <div class="mk-cell">
+        <span class="mk-prompt"></span>
+        <div class="mk-output is-error">
+          <pre class="mk-code" set:html={uploadOut} />
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note">
+      <strong>Keys in a notebook, a second long transfer, no resume.</strong>
+      When the kernel or the pod stops, nobody knows which files arrived.
+    </p>
+  </div>
+
+  <div slot="step-4">
+    <p class="mk-lead">
+      In the project, <em>Deploy model</em> asks for a connection and a path.
+    </p>
+    <MockWindow kind="dashboard" title="Data science project › team-llm › Deploy model">
+      <div class="mk-form">
+        <div class="mk-row">
+          <span class="mk-label">Model location</span>
+          <span class="mk-field is-select">Existing connection</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Connection</span>
+          <span class="mk-field is-select">my-s3</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Path</span>
+          <span class="mk-field is-warn is-empty">
+            llama-3.1-8b? Llama-3.1-8B-Instruct? models/llama?
+          </span>
+          <span class="mk-help">Enter a path to a model or folder.</span>
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note">
+      <strong>The form cannot tell you what is in the bucket.</strong>
+      You type the folder from memory, or ask whoever ran the script.
+    </p>
+  </div>
+
+  <div slot="step-5">
+    <p class="mk-lead">To find out, you list the bucket from a terminal.</p>
+    <MockWindow kind="terminal" title="Terminal">
+      <pre class="mk-code" set:html={ls} />
+    </MockWindow>
+    <p class="mk-note">
+      <strong>No list of models, no record, no "finished".</strong>
+      Folders from old experiments sit next to half-copied ones. Nothing says where a model came
+      from, which revision, or who copied it.
+    </p>
+  </div>
+
+  <div slot="step-6">
+    <p class="mk-lead">The model server starts on a GPU node and reads the folder.</p>
+    <MockWindow kind="terminal" title="Terminal">
+      <pre class="mk-code" set:html={crash} />
+    </MockWindow>
+    <p class="mk-note">
+      <strong>A missing shard shows up last, on the most expensive node.</strong>
+      Then you go back to step 1.
+    </p>
+  </div>
+</Stepper>

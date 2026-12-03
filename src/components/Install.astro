@@ -1,0 +1,226 @@
+---
+// Install commands from docs/installation.md, one tab per sign-in mode, with a copy button.
+import SectionHead from "./SectionHead.astro";
+
+const tabs = [
+  {
+    key: "openshift",
+    label: "OpenShift login",
+    note: "Default. Users sign in with the cluster's login page; an oauth-proxy sidecar runs in front of the app.",
+    code: `git clone https://github.com/kweights/kweights.git
+cd kweights
+
+helm install kweights deploy/helm/kweights \\
+  --namespace kweights --create-namespace \\
+  --set adminGroups='{ai-platform-admins}'`,
+  },
+  {
+    key: "oidc",
+    label: "OpenID Connect",
+    note: "Keycloak, Entra ID, Google, Okta. Register a confidential client with the redirect URI https://<host>/auth/callback.",
+    code: `oc create namespace kweights
+oc create secret generic kweights-oidc -n kweights \\
+  --from-literal=OIDC_CLIENT_SECRET='<client secret>' \\
+  --from-literal=SESSION_SECRET="$(openssl rand -base64 48)"
+
+helm install kweights deploy/helm/kweights \\
+  --namespace kweights \\
+  --set auth.mode=oidc \\
+  --set auth.oidc.issuer=https://keycloak.example.com/realms/ai \\
+  --set auth.oidc.clientId=kweights \\
+  --set auth.oidc.existingSecret=kweights-oidc \\
+  --set route.host=kweights.apps.example.com`,
+  },
+  {
+    key: "proxy",
+    label: "Trusted proxy",
+    note: "oauth2-proxy or an API gateway passes the user in headers. Run it as a sidecar or list it in auth.proxy.allowedFrom; the chart refuses an install that does neither.",
+    code: `# proxy-values.yaml: auth.mode=proxy, auth.proxy.userHeader,
+# auth.proxy.groupsHeader and auth.proxy.sidecar (see the installation guide)
+helm install kweights deploy/helm/kweights \\
+  --namespace kweights --create-namespace \\
+  -f proxy-values.yaml`,
+  },
+];
+---
+
+<section class="section" id="install" aria-labelledby="install-title">
+  <div class="wrap">
+    <SectionHead id="install-title" number="09" eyebrow="Install" title="Install with Helm.">
+      <p>
+        A cluster administrator installs kweights once, in its own namespace. Then open the route:{" "}
+        <code>oc get route kweights -n kweights</code>.
+      </p>
+    </SectionHead>
+
+    <p class="warning">
+      <strong>No release yet.</strong> The image <code>ghcr.io/kweights/kweights</code> is not
+      published. Build it from the repository and add{" "}
+      <code>--set image.repository=&lt;registry&gt;/kweights</code>. The{" "}
+      <a href="/docs/getting-started/installation/">installation guide</a> shows how.
+    </p>
+
+    <div class="install" data-install>
+      <div class="tabs js-only" role="tablist" aria-label="Sign-in mode">
+        {tabs.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`install-tab-${t.key}`}
+            aria-controls={`install-panel-${t.key}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div class="panel" id={`install-panel-${t.key}`} data-install-panel>
+          <h3 class="no-js-only">{t.label}</h3>
+          <p class="note">{t.note}</p>
+          <div class="code">
+            <pre><code>{t.code}</code></pre>
+            <button
+              type="button"
+              class="copy js-only"
+              data-copy
+              aria-label={`Copy the ${t.label} commands`}
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-install]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-install-panel]")];
+    panels.forEach((p, i) => {
+      p.setAttribute("role", "tabpanel");
+      p.setAttribute("aria-labelledby", tabs[i]!.id);
+    });
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute("aria-selected", String(i === index));
+        t.tabIndex = i === index ? 0 : -1;
+        panels[i]!.hidden = i !== index;
+      });
+      if (focus) tabs[index]!.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i, false));
+      t.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        if (e.key === "ArrowRight") select((i + 1) % n, true);
+        else if (e.key === "ArrowLeft") select((i - 1 + n) % n, true);
+        else if (e.key === "Home") select(0, true);
+        else if (e.key === "End") select(n - 1, true);
+        else return;
+        e.preventDefault();
+      });
+    });
+    select(0, false);
+
+    root.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const text = b.parentElement?.querySelector("code")?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          b.textContent = "Copied";
+        } catch {
+          b.textContent = "Select and copy";
+        }
+        window.setTimeout(() => (b.textContent = "Copy"), 2000);
+      }),
+    );
+  }
+</script>
+
+<style>
+  .warning {
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--amber);
+    background: var(--amber-soft);
+    max-width: 52rem;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+
+  .tabs button {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .tabs button[aria-selected="true"] {
+    color: var(--text);
+    border-bottom-color: var(--amber);
+  }
+
+  .panel + .panel {
+    margin-top: 2rem;
+  }
+
+  :global(.js) .panel + .panel {
+    margin-top: 0;
+  }
+
+  .note {
+    color: var(--text-muted);
+    max-width: 52rem;
+  }
+
+  .code {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid #26384f;
+    background: #0a111c;
+  }
+
+  pre {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    padding-right: 5.5rem;
+    overflow-x: auto;
+    color: #d7e2ee;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .copy {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #3a5170;
+    background: #142235;
+    color: #e6edf5;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: #3cc3c3;
+  }
+</style>

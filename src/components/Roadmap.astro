@@ -1,0 +1,135 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const milestones = [
+  {
+    version: "v0.1",
+    state: "In progress",
+    current: true,
+    title: "Web app and Helm chart",
+    items: [
+      "Import, Models and Activity pages; RBAC; sign-in modes; checks; metrics. Built and tested.",
+      "Container image and Helm chart. Built and tested in CI.",
+      "Still to do: a first test on an OpenShift AI cluster, a published image, a release.",
+    ],
+  },
+  {
+    version: "v0.2",
+    state: "Coming",
+    title: "KWeight resource and operator",
+    items: [
+      "A KWeight custom resource per import: oc get kweights.",
+      "A Go operator runs each import as a Job in the project.",
+      "PVC targets, marked as model storage for the OpenShift AI dashboard.",
+      "The web UI creates KWeights.",
+    ],
+  },
+  {
+    version: "Later",
+    state: "Planned",
+    title: "Model Registry and OperatorHub",
+    items: [
+      "Register imported models in the Model Registry (its tools can then build a ModelCar).",
+      "Install through OperatorHub (OLM).",
+    ],
+  },
+];
+---
+
+<section class="section section-alt" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap">
+    <SectionHead
+      id="roadmap-title"
+      number="08"
+      eyebrow="Roadmap"
+      title="Helm chart today, operator coming."
+    >
+      <p>kweights is in early development. There is no release yet.</p>
+    </SectionHead>
+    <ol class="road">
+      {milestones.map((m) => (
+        <li class:list={{ current: m.current }}>
+          <p class="ver">
+            <span class="version">{m.version}</span>
+            <span class:list={["tag", m.current ? "tag-today" : "tag-coming"]}>{m.state}</span>
+          </p>
+          <h3>{m.title}</h3>
+          <ul>
+            {m.items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <p class="more">
+      The design of the <a href="/docs/concepts/kweight-resource/">KWeight resource</a> is agreed
+      and public.
+    </p>
+  </div>
+</section>
+
+<style>
+  .road {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    counter-reset: none;
+  }
+
+  .road > li {
+    padding: 1.25rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+  }
+
+  .road > li.current {
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .ver {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .version {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  ul li::marker {
+    color: var(--amber);
+  }
+
+  .more {
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .road {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

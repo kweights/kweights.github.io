@@ -1,0 +1,52 @@
+/* Brand colours for the Starlight documentation pages.
+   Starlight's dark theme is the default selector; [data-theme="light"] is its light theme. */
+
+:root {
+  --sl-color-accent-low: #0b3a40;
+  --sl-color-accent: #1c9ca3;
+  --sl-color-accent-high: #a6e6e6;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e6edf5;
+  --sl-color-gray-2: #c3cfdd;
+  --sl-color-gray-3: #a3b3c7;
+  --sl-color-gray-4: #6b7f99;
+  --sl-color-gray-5: #3a5170;
+  --sl-color-gray-6: #142235;
+  --sl-color-black: #0d1522;
+  --sl-font:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --sl-font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono",
+    monospace;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #cdeeee;
+  --sl-color-accent: #0e7c86;
+  --sl-color-accent-high: #0a4a52;
+  --sl-color-white: #14233c;
+  --sl-color-gray-1: #1d2f4a;
+  --sl-color-gray-2: #2f425d;
+  --sl-color-gray-3: #4a5b72;
+  --sl-color-gray-4: #6b7f99;
+  --sl-color-gray-5: #c3cfdd;
+  --sl-color-gray-6: #eef3f7;
+  --sl-color-gray-7: #f6f9fb;
+  --sl-color-black: #ffffff;
+}
+
+/* A small "Planned" badge used in page titles and text. */
+.planned-badge {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  border: 1px solid #f5a524;
+  color: #f5a524;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .planned-badge {
+  color: #8a5300;
+  border-color: #8a5300;
+}

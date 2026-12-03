@@ -1,0 +1,61 @@
+---
+// Heading block used by every landing section: a manifest-style number, the title and a lede.
+interface Props {
+  id: string;
+  number: string;
+  eyebrow: string;
+  title: string;
+}
+const { id, number, eyebrow, title } = Astro.props;
+---
+
+<div class="section-head">
+  <p class="eyebrow">
+    <span class="num">{number}</span>
+    {eyebrow}
+  </p>
+  <h2 id={id}>{title}</h2>
+  <div class="lede">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .section-head {
+    max-width: 46rem;
+    margin-bottom: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .num {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+  }
+
+  .lede :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

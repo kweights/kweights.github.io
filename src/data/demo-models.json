@@ -1,0 +1,690 @@
+{
+  "_comment": "Real Hugging Face file lists (sizes in bytes). 'on' = ticked by kweights' default_selection() in backend/kweights/hf.py; 'why' = reason a file is not ticked.",
+  "models": [
+    {
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "label": "Sharded safetensors",
+      "sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "gated": false,
+      "gguf": false,
+      "prefix": "qwen2.5-7b-instruct",
+      "prefix_base": "qwen2.5-7b-instruct",
+      "files": [
+        {
+          "p": ".gitattributes",
+          "s": 1519,
+          "on": false,
+          "q": null,
+          "why": "hidden file"
+        },
+        {
+          "p": "LICENSE",
+          "s": 11343,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "README.md",
+          "s": 6240,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "config.json",
+          "s": 663,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "generation_config.json",
+          "s": 243,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "merges.txt",
+          "s": 1671839,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00001-of-00004.safetensors",
+          "s": 3945441440,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00002-of-00004.safetensors",
+          "s": 3864726352,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00003-of-00004.safetensors",
+          "s": 3864726424,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00004-of-00004.safetensors",
+          "s": 3556377672,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model.safetensors.index.json",
+          "s": 27752,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "tokenizer.json",
+          "s": 7031645,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "tokenizer_config.json",
+          "s": 7305,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "vocab.json",
+          "s": 2776833,
+          "on": true,
+          "q": null,
+          "why": null
+        }
+      ]
+    },
+    {
+      "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+      "label": "GGUF, 24 quantizations",
+      "sha": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+      "gated": false,
+      "gguf": true,
+      "prefix": "qwen2.5-7b-instruct-gguf-q4_k_m",
+      "prefix_base": "qwen2.5-7b-instruct-gguf",
+      "files": [
+        {
+          "p": ".gitattributes",
+          "s": 3209,
+          "on": false,
+          "q": null,
+          "why": "hidden file"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-IQ2_M.gguf",
+          "s": 2780342976,
+          "on": false,
+          "q": "iq2_m",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-IQ3_M.gguf",
+          "s": 3574012608,
+          "on": false,
+          "q": "iq3_m",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-IQ3_XS.gguf",
+          "s": 3346256576,
+          "on": false,
+          "q": "iq3_xs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-IQ4_XS.gguf",
+          "s": 4218473152,
+          "on": false,
+          "q": "iq4_xs",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q2_K.gguf",
+          "s": 3015940800,
+          "on": false,
+          "q": "q2_k",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q2_K_L.gguf",
+          "s": 3548164800,
+          "on": false,
+          "q": "q2_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q3_K_L.gguf",
+          "s": 4088459968,
+          "on": false,
+          "q": "q3_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q3_K_M.gguf",
+          "s": 3808391872,
+          "on": false,
+          "q": "q3_k_m",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q3_K_S.gguf",
+          "s": 3492369088,
+          "on": false,
+          "q": "q3_k_s",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q3_K_XL.gguf",
+          "s": 4565332672,
+          "on": false,
+          "q": "q3_k_xl",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_0.gguf",
+          "s": 4444121792,
+          "on": false,
+          "q": "q4_0",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_0_4_4.gguf",
+          "s": 4431391424,
+          "on": false,
+          "q": "q4_0_4_4",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_0_4_8.gguf",
+          "s": 4431391424,
+          "on": false,
+          "q": "q4_0_4_8",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_0_8_8.gguf",
+          "s": 4431391424,
+          "on": false,
+          "q": "q4_0_8_8",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_K_L.gguf",
+          "s": 5087564480,
+          "on": false,
+          "q": "q4_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "s": 4683074240,
+          "on": true,
+          "q": "q4_k_m",
+          "why": null
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q4_K_S.gguf",
+          "s": 4457769664,
+          "on": false,
+          "q": "q4_k_s",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q5_K_L.gguf",
+          "s": 5781197504,
+          "on": false,
+          "q": "q5_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q5_K_M.gguf",
+          "s": 5444831936,
+          "on": false,
+          "q": "q5_k_m",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q5_K_S.gguf",
+          "s": 5315177152,
+          "on": false,
+          "q": "q5_k_s",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q6_K.gguf",
+          "s": 6254199488,
+          "on": false,
+          "q": "q6_k",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q6_K_L.gguf",
+          "s": 6518182592,
+          "on": false,
+          "q": "q6_k_l",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-Q8_0.gguf",
+          "s": 8098525888,
+          "on": false,
+          "q": "q8_0",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct-f16.gguf",
+          "s": 15237853600,
+          "on": false,
+          "q": "f16",
+          "why": "other quantization"
+        },
+        {
+          "p": "Qwen2.5-7B-Instruct.imatrix",
+          "s": 4536678,
+          "on": false,
+          "q": null,
+          "why": "not needed to serve"
+        },
+        {
+          "p": "README.md",
+          "s": 10166,
+          "on": true,
+          "q": null,
+          "why": null
+        }
+      ]
+    },
+    {
+      "repo": "ggml-org/gemma-3-4b-it-GGUF",
+      "label": "GGUF with a vision projector",
+      "sha": "d0976223747697cb51e056d85c532013931fe52e",
+      "gated": false,
+      "gguf": true,
+      "prefix": "gemma-3-4b-it-gguf-q4_k_m",
+      "prefix_base": "gemma-3-4b-it-gguf",
+      "files": [
+        {
+          "p": ".gitattributes",
+          "s": 1817,
+          "on": false,
+          "q": null,
+          "why": "hidden file"
+        },
+        {
+          "p": "README.md",
+          "s": 21856,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "gemma-3-4b-it-Q4_K_M.gguf",
+          "s": 2489757856,
+          "on": true,
+          "q": "q4_k_m",
+          "why": null
+        },
+        {
+          "p": "gemma-3-4b-it-Q8_0.gguf",
+          "s": 4130226336,
+          "on": false,
+          "q": "q8_0",
+          "why": "other quantization"
+        },
+        {
+          "p": "gemma-3-4b-it-f16.gguf",
+          "s": 7767474336,
+          "on": false,
+          "q": "f16",
+          "why": "other quantization"
+        },
+        {
+          "p": "mmproj-model-f16.gguf",
+          "s": 851251104,
+          "on": false,
+          "q": null,
+          "why": "vision projector (helper)"
+        }
+      ]
+    },
+    {
+      "repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "label": "Gated, with original/",
+      "sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "gated": true,
+      "gguf": false,
+      "prefix": "llama-3.1-8b-instruct",
+      "prefix_base": "llama-3.1-8b-instruct",
+      "files": [
+        {
+          "p": ".gitattributes",
+          "s": 1519,
+          "on": false,
+          "q": null,
+          "why": "hidden file"
+        },
+        {
+          "p": "LICENSE",
+          "s": 7627,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "README.md",
+          "s": 44044,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "USE_POLICY.md",
+          "s": 4691,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "config.json",
+          "s": 855,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "generation_config.json",
+          "s": 184,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00001-of-00004.safetensors",
+          "s": 4976698672,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00002-of-00004.safetensors",
+          "s": 4999802720,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00003-of-00004.safetensors",
+          "s": 4915916176,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model-00004-of-00004.safetensors",
+          "s": 1168138808,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model.safetensors.index.json",
+          "s": 23950,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "original/consolidated.00.pth",
+          "s": 16060617592,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        {
+          "p": "original/params.json",
+          "s": 199,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        {
+          "p": "original/tokenizer.model",
+          "s": 2183982,
+          "on": false,
+          "q": null,
+          "why": "original/ checkpoint"
+        },
+        {
+          "p": "special_tokens_map.json",
+          "s": 296,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "tokenizer.json",
+          "s": 9085657,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "tokenizer_config.json",
+          "s": 55351,
+          "on": true,
+          "q": null,
+          "why": null
+        }
+      ]
+    },
+    {
+      "repo": "openai-community/gpt2",
+      "label": "Many formats",
+      "sha": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "gated": false,
+      "gguf": false,
+      "prefix": "gpt2",
+      "prefix_base": "gpt2",
+      "files": [
+        {
+          "p": ".gitattributes",
+          "s": 445,
+          "on": false,
+          "q": null,
+          "why": "hidden file"
+        },
+        {
+          "p": "64-8bits.tflite",
+          "s": 125162496,
+          "on": false,
+          "q": null,
+          "why": "TF Lite weights"
+        },
+        {
+          "p": "64-fp16.tflite",
+          "s": 248269688,
+          "on": false,
+          "q": null,
+          "why": "TF Lite weights"
+        },
+        {
+          "p": "64.tflite",
+          "s": 495791932,
+          "on": false,
+          "q": null,
+          "why": "TF Lite weights"
+        },
+        {
+          "p": "README.md",
+          "s": 8092,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "config.json",
+          "s": 665,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "flax_model.msgpack",
+          "s": 497764120,
+          "on": false,
+          "q": null,
+          "why": "Flax weights"
+        },
+        {
+          "p": "generation_config.json",
+          "s": 124,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "merges.txt",
+          "s": 456318,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "model.safetensors",
+          "s": 548105171,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "onnx/config.json",
+          "s": 879,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/decoder_model.onnx",
+          "s": 653665842,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/decoder_model_merged.onnx",
+          "s": 655189339,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/decoder_with_past_model.onnx",
+          "s": 653672649,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/generation_config.json",
+          "s": 119,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/merges.txt",
+          "s": 456318,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/special_tokens_map.json",
+          "s": 99,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/tokenizer.json",
+          "s": 2107653,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/tokenizer_config.json",
+          "s": 234,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "onnx/vocab.json",
+          "s": 798156,
+          "on": false,
+          "q": null,
+          "why": "ONNX export"
+        },
+        {
+          "p": "pytorch_model.bin",
+          "s": 548118077,
+          "on": false,
+          "q": null,
+          "why": "duplicate weights (.safetensors exists)"
+        },
+        {
+          "p": "rust_model.ot",
+          "s": 702517648,
+          "on": false,
+          "q": null,
+          "why": "Rust weights"
+        },
+        {
+          "p": "tf_model.h5",
+          "s": 497933648,
+          "on": false,
+          "q": null,
+          "why": "TensorFlow weights"
+        },
+        {
+          "p": "tokenizer.json",
+          "s": 1355256,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "tokenizer_config.json",
+          "s": 26,
+          "on": true,
+          "q": null,
+          "why": null
+        },
+        {
+          "p": "vocab.json",
+          "s": 1042301,
+          "on": true,
+          "q": null,
+          "why": null
+        }
+      ]
+    }
+  ]
+}

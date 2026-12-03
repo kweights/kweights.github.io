@@ -1,0 +1,185 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const questions = [
+  {
+    q: "May the user get secrets in the project?",
+    rbac: "verb get · resource secrets",
+    then: "List its S3 connections, import into them, check models. The edit and admin roles.",
+  },
+  {
+    q: "May the user create rolebindings in the project?",
+    rbac: "verb create · resource rolebindings",
+    then: "Also delete models. Project admins.",
+  },
+  {
+    q: "Is the user in adminGroups?",
+    rbac: "Helm value adminGroups",
+    then: "See and manage every import job. This gives no access to projects.",
+  },
+];
+
+const rules = [
+  {
+    title: "S3 keys never reach the browser",
+    text: "They stay in the connection Secrets. kweights reads them when a job runs. Jobs store the project, connection name and user, not keys.",
+  },
+  {
+    title: "Tokens in memory only",
+    text: "Hugging Face tokens are kept in memory for the duration of a job and never saved.",
+  },
+  {
+    title: "Access checked again",
+    text: "When a queued job starts, kweights asks again whether its owner may still import into the project.",
+  },
+  {
+    title: "Least privilege",
+    text: "The service account lists namespaces, reads Secrets and creates SubjectAccessReviews. Nothing else. It can be limited to listed namespaces.",
+  },
+  {
+    title: "Jobs are private",
+    text: "Users see their own import jobs. Members of adminGroups see all jobs.",
+  },
+  {
+    title: "Web hardening",
+    text: "Content Security Policy, a CSRF header on every write, no cross-origin requests. A restricted pod: non-root, read-only root file system.",
+  },
+];
+---
+
+<section class="section section-alt" id="security" aria-labelledby="security-title">
+  <div class="wrap">
+    <SectionHead
+      id="security-title"
+      number="06"
+      eyebrow="Security model"
+      title="The cluster decides who may do what."
+    >
+      <p>
+        kweights has no permission system of its own. For each project, its service account asks the
+        Kubernetes API server about the signed-in user and their groups, with a{" "}
+        <code>SubjectAccessReview</code>.
+      </p>
+    </SectionHead>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">What each RBAC answer allows in kweights</caption>
+        <thead>
+          <tr>
+            <th scope="col">kweights asks</th>
+            <th scope="col">If yes, the user may</th>
+          </tr>
+        </thead>
+        <tbody>
+          {questions.map((r) => (
+            <tr>
+              <th scope="row">
+                {r.q}
+                <code class="rbac">{r.rbac}</code>
+              </th>
+              <td>{r.then}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="rules">
+      {rules.map((r) => (
+        <li>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="more">
+      Details: <a href="/docs/concepts/security/">security model</a> and{" "}
+      <a href="/docs/administration/access/">access and permissions</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  tbody th {
+    font-weight: 600;
+    width: 50%;
+  }
+
+  .rbac {
+    display: block;
+    width: fit-content;
+    margin-top: 0.35rem;
+    font-weight: 400;
+    font-size: 0.8rem;
+  }
+
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem 2rem;
+  }
+
+  .rules h3 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .rules h3::before {
+    content: "▪ ";
+    color: var(--amber);
+  }
+
+  .rules p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .more {
+    margin-top: 2rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 600px) {
+    tbody th {
+      width: auto;
+    }
+  }
+</style>

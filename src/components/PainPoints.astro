@@ -1,0 +1,110 @@
+---
+// "Today in OpenShift AI": a clickable walk through the manual way, and a switch to the kweights way.
+import SectionHead from "./SectionHead.astro";
+import TodaySteps from "./pain/TodaySteps.astro";
+import KweightsSteps from "./pain/KweightsSteps.astro";
+---
+
+<section class="section section-alt" id="today" aria-labelledby="today-title">
+  <div class="wrap">
+    <SectionHead
+      id="today-title"
+      number="02"
+      eyebrow="Today in OpenShift AI"
+      title="Seven steps, three secrets in notebooks, one late surprise."
+    >
+      <p>
+        This is how a gated model usually gets from Hugging Face to a model server today. Click
+        through the steps, then switch to the same import with kweights.
+      </p>
+    </SectionHead>
+
+    <div class="switch js-only" role="group" aria-label="Show">
+      <button type="button" class="switch-btn" data-pain-mode="today" aria-pressed="true">
+        Today, by hand
+      </button>
+      <button type="button" class="switch-btn" data-pain-mode="with" aria-pressed="false">
+        With kweights
+      </button>
+    </div>
+
+    <div class="mode mode-today" data-pain-panel="today">
+      <h3 class="mode-title no-js-only">Today, by hand</h3>
+      <TodaySteps />
+    </div>
+    <div class="mode mode-with" data-pain-panel="with">
+      <h3 class="mode-title no-js-only">With kweights</h3>
+      <KweightsSteps />
+    </div>
+    <p class="footnote">
+      Illustrations, shortened. Sizes are those of <code>meta-llama/Llama-3.1-8B-Instruct</code>.
+      kweights v0.1 is a web app with a Helm chart; it has not had a release yet.
+    </p>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-pain-mode]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-pain-panel]");
+  function show(mode: string) {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.painMode === mode)));
+    panels.forEach((p) => (p.hidden = p.dataset.painPanel !== mode));
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.painMode!)));
+  show("today");
+</script>
+
+<style>
+  .switch {
+    display: inline-flex;
+    padding: 0.3rem;
+    margin-bottom: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .switch-btn {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .switch-btn[aria-pressed="true"][data-pain-mode="today"] {
+    background: var(--amber);
+    color: var(--brand-ink);
+  }
+
+  .switch-btn[aria-pressed="true"][data-pain-mode="with"] {
+    background: var(--accent-fill);
+    color: #fff;
+  }
+
+  .mode-today {
+    --stepper-accent: #8a5300;
+  }
+
+  .mode + .mode {
+    margin-top: 3rem;
+  }
+
+  :global(.js) .mode + .mode {
+    margin-top: 0;
+  }
+
+  .mode-title {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footnote {
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+</style>

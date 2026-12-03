@@ -1,0 +1,211 @@
+---
+// "With kweights": the same model, imported with the kweights web app (v0.1).
+// Labels follow the real app (frontend/src/pages in the main repository).
+import "../../styles/mock.css";
+import Stepper from "../Stepper.astro";
+import MockWindow from "./MockWindow.astro";
+
+const steps = [
+  { title: "Pick project and connection" },
+  { title: "Paste the model id" },
+  { title: "Keep the right files" },
+  { title: "Import in the background" },
+  { title: "Verified on arrival" },
+  { title: "Deploy with the exact path" },
+];
+
+const provenance = `{
+  <span class="mk-k">"repo_id"</span>: <span class="mk-s">"meta-llama/Llama-3.1-8B-Instruct"</span>,
+  <span class="mk-k">"revision"</span>: <span class="mk-s">"main"</span>,
+  <span class="mk-k">"imported_by"</span>: <span class="mk-s">"alice"</span>,
+  <span class="mk-k">"imported_at"</span>: <span class="mk-s">"2026-12-03T09:41:12Z"</span>,
+  <span class="mk-k">"files"</span>: 13,
+  <span class="mk-k">"bytes"</span>: 16069779031
+}`;
+---
+
+<Stepper id="with" label="With kweights" steps={steps}>
+  <div slot="step-0">
+    <p class="mk-lead">
+      Open kweights in the browser and sign in, with the cluster's login or your company's.
+    </p>
+    <MockWindow kind="app" title="kweights › Import a model">
+      <div class="mk-form">
+        <div class="mk-row">
+          <span class="mk-label">Project</span>
+          <span class="mk-field is-select">team-llm</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">S3 connection</span>
+          <span class="mk-field is-select is-ok">my-s3 (bucket models)</span>
+          <span class="mk-help">
+            Projects where you may edit are listed. The cluster's RBAC decides.
+          </span>
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>The connections you already have.</strong>
+      The same S3 connections the OpenShift AI dashboard shows. No keys are copied: kweights reads
+      them from the connection Secret when the job runs.
+    </p>
+  </div>
+
+  <div slot="step-1">
+    <p class="mk-lead">
+      Paste a repository id or a huggingface.co link. kweights reads the model card.
+    </p>
+    <MockWindow kind="app" title="kweights › Import a model">
+      <div class="mk-form">
+        <div class="mk-row">
+          <span class="mk-label">Hugging Face model</span>
+          <span class="mk-field">meta-llama/Llama-3.1-8B-Instruct</span>
+        </div>
+        <div class="mk-row">
+          <span class="mk-label">Hugging Face token</span>
+          <span class="mk-field">••••••••••••••••••••</span>
+          <span class="mk-help">Kept in server memory for this import only; never saved.</span>
+        </div>
+        <div class="mk-labels">
+          <span class="mk-pill">text-generation</span>
+          <span class="mk-pill is-amber">Gated</span>
+          <span class="mk-pill">Licence: llama3.1</span>
+          <span class="mk-pill is-ok">You have access to this gated model.</span>
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>No workbench, no pip install, no token in a file.</strong>
+      kweights runs in the cluster and downloads from there. It can also use a Hub mirror.
+    </p>
+  </div>
+
+  <div slot="step-2">
+    <p class="mk-lead">
+      The files a model server needs are ticked. Every file can still be ticked by hand.
+    </p>
+    <MockWindow kind="app" title="kweights › Import › Files">
+      <ul class="mk-files">
+        <li>
+          <span class="name">config.json</span>
+          <span>855 B</span>
+        </li>
+        <li>
+          <span class="name">model-00001-of-00004.safetensors</span>
+          <span>4.98 GB</span>
+        </li>
+        <li>
+          <span class="name">model-00002-of-00004.safetensors</span>
+          <span>5.00 GB</span>
+        </li>
+        <li>
+          <span class="name">model-00003-of-00004.safetensors</span>
+          <span>4.92 GB</span>
+        </li>
+        <li>
+          <span class="name">model-00004-of-00004.safetensors</span>
+          <span>1.17 GB</span>
+        </li>
+        <li>
+          <span class="name">tokenizer.json, + 7 small files</span>
+          <span>9.2 MB</span>
+        </li>
+        <li class="is-off">
+          <span class="name">original/consolidated.00.pth</span>
+          <span>16.06 GB</span>
+          <span class="why">not ticked: original/ checkpoint</span>
+        </li>
+      </ul>
+      <div class="mk-total">
+        <span>13 of 17 files</span>
+        <span>16.07 GB</span>
+      </div>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>Half the download.</strong>
+      Duplicate <code>.bin</code> weights, <code>original/</code>, ONNX, TensorFlow and Flax files
+      are left out. In a GGUF repository one quantization is ticked (Q4_K_M first) plus helper files
+      such as <code>mmproj-*</code>, and the folder name ends with the quantization.
+    </p>
+  </div>
+
+  <div slot="step-3">
+    <p class="mk-lead">Press Import. The job runs in the cluster; the Activity page shows it.</p>
+    <MockWindow kind="app" title="kweights › Activity">
+      <div class="mk-form">
+        <div>
+          <strong>meta-llama/Llama-3.1-8B-Instruct</strong>
+          <div class="mk-help">team-llm · my-s3 · llama-3.1-8b-instruct/ · by alice</div>
+        </div>
+        <div>
+          <span class="mk-pill">running</span>
+          <div class="mk-progress">
+            <i style="width: 62%"></i>
+          </div>
+          <div class="mk-help">
+            9.97 of 16.07 GB · 6 of 13 files · Uploading model-00003-of-00004.safetensors (41%)
+          </div>
+        </div>
+        <div class="mk-buttons">
+          <span class="mk-btn is-secondary">Cancel</span>
+        </div>
+      </div>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>Close the browser. It keeps going.</strong>
+      Downloads resume after network errors. After a pod restart, press Resume: files already in the
+      bucket with the right size are skipped. The staging volume holds one file at a time, not the
+      model.
+    </p>
+  </div>
+
+  <div slot="step-4">
+    <p class="mk-lead">When the last file is in the bucket, kweights checks the folder.</p>
+    <MockWindow kind="app" title="kweights › Activity › Check">
+      <ul class="mk-checks">
+        <li>config.json readable</li>
+        <li>weight files present, none empty</li>
+        <li>4 of 4 shards in the index present</li>
+        <li>safetensors files exactly as long as their headers say</li>
+        <li>tokenizer files present</li>
+      </ul>
+      <p class="mk-help" style="margin: 0.8rem 0 0.3rem">
+        llama-3.1-8b-instruct/.kweights.json
+      </p>
+      <div class="mk-input">
+        <pre class="mk-code" set:html={provenance} />
+      </div>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>Broken models are caught here, not on a GPU node.</strong>
+      For GGUF: magic bytes and every part of a split model. Each folder records where it came from
+      and who imported it.
+    </p>
+  </div>
+
+  <div slot="step-5">
+    <p class="mk-lead">The Models page lists every folder in the bucket, with its check result.</p>
+    <MockWindow kind="app" title="kweights › Models › llama-3.1-8b-instruct">
+      <strong>Deploy in OpenShift AI</strong>
+      <p class="mk-help">In the project, choose Deploy model, then this connection and path.</p>
+      <dl class="mk-kv">
+        <dt>Project</dt>
+        <dd>team-llm</dd>
+        <dt>Connection</dt>
+        <dd>my-s3</dd>
+        <dt>Path</dt>
+        <dd>llama-3.1-8b-instruct</dd>
+      </dl>
+    </MockWindow>
+    <p class="mk-note is-gain">
+      <strong>No guessing.</strong>
+      Copy the path into <em>Deploy model</em>. Folders that fail the check are marked, and project
+      admins can delete them from the same page.
+    </p>
+    <p class="mk-help">
+      <span class="tag tag-coming">coming in v0.2</span> The same import as a Kubernetes resource (
+      <code>oc get kweights</code>), with the deploy pair in its status, and PVC targets marked as
+      model storage for the dashboard.
+    </p>
+  </div>
+</Stepper>

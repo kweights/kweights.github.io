@@ -1,0 +1,30 @@
+---
+// The landing page. Each section is a component in src/components/.
+import Landing from "../layouts/Landing.astro";
+import Hero from "../components/Hero.astro";
+import ShipAnimation from "../components/ShipAnimation.astro";
+import PainPoints from "../components/PainPoints.astro";
+import ImportDemo from "../components/ImportDemo.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Features from "../components/Features.astro";
+import SecurityModel from "../components/SecurityModel.astro";
+import Compare from "../components/Compare.astro";
+import Roadmap from "../components/Roadmap.astro";
+import Install from "../components/Install.astro";
+---
+
+<Landing
+  title="kweights: load Hugging Face models into Kubernetes and OpenShift AI"
+  description="kweights imports Hugging Face models into the S3 connections of your OpenShift AI projects, checks that they are complete, and shows what to enter in Deploy model."
+>
+  <Hero />
+  <ShipAnimation />
+  <PainPoints />
+  <ImportDemo />
+  <HowItWorks />
+  <Features />
+  <SecurityModel />
+  <Compare />
+  <Roadmap />
+  <Install />
+</Landing>

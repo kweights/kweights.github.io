@@ -1,0 +1,217 @@
+---
+// Step-by-step viewer. Each step's content comes from a named slot "step-0", "step-1", ...
+// Without JavaScript every step is shown, one after the other. With JavaScript the list on the
+// left becomes a set of tabs (arrow keys move between them) and one step is shown at a time.
+interface Step {
+  title: string;
+  /** Optional short tag shown in the list, e.g. "coming". */
+  tag?: string;
+}
+interface Props {
+  id: string;
+  label: string;
+  steps: Step[];
+}
+const { id, label, steps } = Astro.props;
+const panels = await Promise.all(steps.map((_, i) => Astro.slots.render(`step-${i}`)));
+---
+
+<div class="stepper" data-stepper>
+  <ol class="step-list js-only" aria-label={label}>
+    {steps.map((s, i) => (
+      <li>
+        <button
+          type="button"
+          class="step-tab"
+          id={`${id}-tab-${i}`}
+          aria-controls={`${id}-panel-${i}`}
+        >
+          <span class="step-num">{i + 1}</span>
+          <span class="step-title">{s.title}</span>
+          {s.tag && <span class="tag tag-coming">{s.tag}</span>}
+        </button>
+      </li>
+    ))}
+  </ol>
+  <div class="panels">
+    {steps.map((s, i) => (
+      <section class="step-panel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-h-${i}`}>
+        <h3 class="panel-title" id={`${id}-h-${i}`}>
+          <span class="panel-step">
+            Step {i + 1} of {steps.length}
+          </span>
+          {s.title}
+        </h3>
+        <Fragment set:html={panels[i]} />
+        <div class="panel-nav js-only">
+          {i > 0 && (
+            <button type="button" class="btn btn-ghost btn-small" data-step-go={i - 1}>
+              ← Back
+            </button>
+          )}
+          {i < steps.length - 1 && (
+            <button type="button" class="btn btn-ghost btn-small" data-step-go={i + 1}>
+              Next: {steps[i + 1]!.title} →
+            </button>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initSteppers } from "../scripts/stepper";
+  initSteppers();
+</script>
+
+<style>
+  .stepper {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+
+  :global(html:not(.js)) .stepper {
+    grid-template-columns: 1fr;
+  }
+
+  .step-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  .step-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .step-tab:hover {
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+
+  .step-tab[aria-selected="true"] {
+    color: var(--text);
+    border-color: var(--line-strong);
+    background: var(--surface);
+  }
+
+  .step-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .step-tab[aria-selected="true"] .step-num {
+    background: var(--stepper-accent, var(--accent-fill));
+    border-color: var(--stepper-accent, var(--accent-fill));
+    color: #fff;
+  }
+
+  .step-title {
+    flex: 1;
+  }
+
+  .panels {
+    min-width: 0;
+  }
+
+  .step-panel + .step-panel {
+    margin-top: 2.5rem;
+  }
+
+  :global(.js) .step-panel + .step-panel {
+    margin-top: 0;
+  }
+
+  .panel-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .panel-step {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .panel-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .panel-nav :global(.btn) {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .panel-nav :global(.btn:only-child) {
+    margin-left: auto;
+  }
+
+  @media (max-width: 860px) {
+    .stepper {
+      grid-template-columns: 1fr;
+    }
+
+    .step-list {
+      position: static;
+      display: flex;
+      overflow-x: auto;
+      gap: 0.4rem;
+      padding-bottom: 0.4rem;
+      scroll-snap-type: x proximity;
+    }
+
+    .step-list li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+
+    .step-tab {
+      border-color: var(--line);
+      white-space: nowrap;
+    }
+
+    .step-tab .step-title,
+    .step-tab .tag {
+      display: none;
+    }
+
+    .step-tab[aria-selected="true"] .step-title {
+      display: inline;
+    }
+  }
+</style>

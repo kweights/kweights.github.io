@@ -1,0 +1,147 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { related, registryTable } from "../data/related";
+---
+
+<section class="section" id="related" aria-labelledby="related-title">
+  <div class="wrap">
+    <SectionHead
+      id="related-title"
+      number="07"
+      eyebrow="Related work"
+      title="One of several ways in. Pick the one that fits."
+    >
+      <p>
+        Other good tools move models into OpenShift AI. Here is what each does, and where kweights
+        is different.
+      </p>
+    </SectionHead>
+
+    <ul class="related">
+      {related.map((r) => (
+        <li>
+          <h3>{r.href ? <a href={r.href}>{r.name}</a> : r.name}</h3>
+          <p class="by">{r.by}</p>
+          <p>{r.does}</p>
+          <p class="next">
+            <strong>Next to kweights:</strong> {r.next}
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="table-title">kweights and the Model Registry upload job</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="sr-only">Aspect</span>
+            </th>
+            <th scope="col">Model Registry async upload</th>
+            <th scope="col">kweights</th>
+          </tr>
+        </thead>
+        <tbody>
+          {registryTable.map((r) => (
+            <tr>
+              <th scope="row">{r.row}</th>
+              <td>{r.registry}</td>
+              <td>
+                {r.coming && <span class="tag tag-coming">coming</span>} {r.kweights}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .related {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+  }
+
+  .related li {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .related h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .related p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .by {
+    font-size: 0.82rem !important;
+    font-family: var(--font-mono);
+  }
+
+  .next {
+    margin: 0 !important;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .next strong {
+    color: var(--text);
+  }
+
+  .table-title {
+    margin-top: 3rem;
+    font-size: 1.3rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  tbody th {
+    white-space: nowrap;
+  }
+
+  td:last-child {
+    background: var(--accent-soft);
+  }
+</style>

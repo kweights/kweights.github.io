@@ -1,0 +1,85 @@
+---
+// A small, generic window frame for the mock screens: a dashboard form, a notebook, a terminal.
+// No product logos: these are illustrations, not screenshots.
+interface Props {
+  kind: "dashboard" | "notebook" | "terminal" | "app";
+  title: string;
+}
+const { kind, title } = Astro.props;
+---
+
+<div class:list={["mock", `mock-${kind}`]}>
+  <div class="mock-bar" aria-hidden="true">
+    <span class="dots">
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    <span class="mock-title">{title}</span>
+  </div>
+  <div class="mock-body">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .mock {
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.875rem;
+  }
+
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+
+  .dots i {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .mock-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mock-body {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  /* Terminals and notebook output stay dark in both themes. */
+  .mock-terminal {
+    background: #0a111c;
+    border-color: #26384f;
+    color: #d7e2ee;
+  }
+
+  .mock-terminal .mock-bar {
+    background: #142235;
+    border-color: #26384f;
+    color: #a3b3c7;
+  }
+
+  .mock-app .mock-bar {
+    background: color-mix(in srgb, var(--accent-fill) 22%, var(--surface-2));
+  }
+</style>

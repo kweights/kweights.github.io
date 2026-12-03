@@ -1,0 +1,315 @@
+/* Content of the mock screens in the "Today in OpenShift AI" section (classes mk-*). */
+
+.mk-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.mk-row {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mk-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mk-field {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.mk-field.is-select::after {
+  content: "▾";
+  color: var(--text-muted);
+}
+
+.mk-field.is-warn {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+
+.mk-field.is-ok {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mk-field.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.mk-help {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.mk-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mk-btn {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.mk-btn.is-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+
+.mk-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mk-pill {
+  font-size: 0.72rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.mk-pill.is-amber {
+  border-color: var(--amber);
+  color: var(--amber-text);
+}
+
+.mk-pill.is-ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+/* Code: notebook cells and terminals */
+.mk-code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.mk-cell {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.mk-cell + .mk-cell {
+  margin-top: 0.6rem;
+}
+
+.mk-prompt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+  padding-top: 0.45rem;
+}
+
+.mk-input {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-alt);
+  padding: 0.45rem 0.6rem;
+  min-width: 0;
+}
+
+.mk-output {
+  padding: 0.3rem 0.6rem;
+  min-width: 0;
+}
+
+.mk-output.is-error {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  border-left: 3px solid var(--bad);
+}
+
+.mk-c {
+  color: var(--text-muted);
+}
+
+.mk-s {
+  color: var(--ok);
+}
+
+.mk-k {
+  color: var(--accent);
+}
+
+.mk-err {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.mk-warn {
+  color: var(--amber-text);
+  font-weight: 600;
+}
+
+.mk-ok {
+  color: var(--ok);
+}
+
+.mock-terminal .mk-c {
+  color: #8da0b8;
+}
+
+.mock-terminal .mk-s,
+.mock-terminal .mk-ok {
+  color: #4ccf8f;
+}
+
+.mock-terminal .mk-k {
+  color: #3cc3c3;
+}
+
+.mock-terminal .mk-err {
+  color: #ff8a7a;
+}
+
+.mock-terminal .mk-warn {
+  color: #f5a524;
+}
+
+/* File lists with checkboxes */
+.mk-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.mk-files li {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.mk-files li::before {
+  content: "☑";
+  color: var(--accent);
+}
+
+.mk-files li.is-off::before {
+  content: "☐";
+  color: var(--text-muted);
+}
+
+.mk-files li.is-off {
+  color: var(--text-muted);
+}
+
+.mk-files .why {
+  grid-column: 2 / -1;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--amber-text);
+}
+
+.mk-files .name {
+  overflow-wrap: anywhere;
+}
+
+.mk-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+/* Progress and checks */
+.mk-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.mk-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.mk-checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.mk-checks li::before {
+  content: "✓ ";
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.mk-kv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.mk-kv dt {
+  color: var(--text-muted);
+}
+
+.mk-kv dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* The short verdict under each mock */
+.mk-note {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--amber);
+  background: var(--amber-soft);
+}
+
+.mk-note.is-gain {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mk-note strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.mk-lead {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
