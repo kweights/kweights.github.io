@@ -13,7 +13,9 @@ const first = stories[0]!;
     <div class="copy">
       <Logo class="hero-logo" label="kweights" />
       <p class="status">
-        <span class="tag tag-today">v0.2 · pre-release</span>
+        <a class="tag tag-today" href="https://github.com/kweights/kweights/releases/tag/v0.2.0">
+          v0.2.0
+        </a>
         <span>Operator and PVC imports tested on OpenShift AI 3.5</span>
       </p>
       <h1 id="hero-title">
@@ -124,6 +126,14 @@ const first = stories[0]!;
 </script>
 
 <style>
+  a.tag {
+    text-decoration: none;
+  }
+
+  a.tag:hover {
+    border-color: var(--accent);
+  }
+
   .hero {
     position: relative;
     padding-block: clamp(2.5rem, 7vw, 6rem) clamp(3rem, 8vw, 6.5rem);

@@ -1,5 +1,6 @@
 ---
-// Install commands from docs/installation.md, one tab per sign-in mode, with a copy button.
+// Install commands, one tab per sign-in mode, with a copy button. Options as in the docs'
+// installation guide; the chart comes from the OCI registry of the release.
 import SectionHead from "./SectionHead.astro";
 
 const tabs = [
@@ -7,10 +8,7 @@ const tabs = [
     key: "openshift",
     label: "OpenShift login",
     note: "Default. Users sign in with the cluster's login page; an oauth-proxy sidecar runs in front of the app.",
-    code: `git clone https://github.com/kweights/kweights.git
-cd kweights
-
-helm install kweights deploy/helm/kweights \\
+    code: `helm install kweights oci://ghcr.io/kweights/charts/kweights --version 0.2.0 \\
   --namespace kweights --create-namespace \\
   --set adminGroups='{ai-platform-admins}'`,
   },
@@ -23,7 +21,7 @@ oc create secret generic kweights-oidc -n kweights \\
   --from-literal=OIDC_CLIENT_SECRET='<client secret>' \\
   --from-literal=SESSION_SECRET="$(openssl rand -base64 48)"
 
-helm install kweights deploy/helm/kweights \\
+helm install kweights oci://ghcr.io/kweights/charts/kweights --version 0.2.0 \\
   --namespace kweights \\
   --set auth.mode=oidc \\
   --set auth.oidc.issuer=https://keycloak.example.com/realms/ai \\
@@ -37,7 +35,7 @@ helm install kweights deploy/helm/kweights \\
     note: "oauth2-proxy or an API gateway passes the user in headers. Run it as a sidecar or list it in auth.proxy.allowedFrom; the chart refuses an install that does neither.",
     code: `# proxy-values.yaml: auth.mode=proxy, auth.proxy.userHeader,
 # auth.proxy.groupsHeader and auth.proxy.sidecar (see the installation guide)
-helm install kweights deploy/helm/kweights \\
+helm install kweights oci://ghcr.io/kweights/charts/kweights --version 0.2.0 \\
   --namespace kweights --create-namespace \\
   -f proxy-values.yaml`,
   },
@@ -53,12 +51,11 @@ helm install kweights deploy/helm/kweights \\
       </p>
     </SectionHead>
 
-    <p class="warning">
-      <strong>No release yet.</strong> The code and the images are public. Until v0.2.0 is tagged,
-      the images only have the tag <code>main</code>: add <code>--set image.tag=main</code>. Add{" "}
-      <code>--set operator.enabled=true --set operator.image.tag=main</code> for the operator and
-      PVC targets. The <a href="/docs/getting-started/installation/">installation guide</a> has the
-      details.
+    <p class="note-box">
+      <strong>Version 0.2.0.</strong> The chart and the images are on ghcr.io. Add{" "}
+      <code>--set operator.enabled=true</code> for the operator and PVC targets. The{" "}
+      <a href="/docs/getting-started/installation/">installation guide</a> has the details and the
+      other options.
     </p>
 
     <div class="install" data-install>
@@ -144,11 +141,11 @@ helm install kweights deploy/helm/kweights \\
 </script>
 
 <style>
-  .warning {
+  .note-box {
     padding: 0.9rem 1.1rem;
     border-radius: var(--radius-sm);
-    border-left: 4px solid var(--amber);
-    background: var(--amber-soft);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
     max-width: 52rem;
   }
 
