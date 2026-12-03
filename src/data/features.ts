@@ -1,11 +1,11 @@
-// Feature list for the landing page. Keep it true: "today" means it exists in v0.1,
-// "preview" means the code exists but has not been tested on a cluster yet,
+// Feature list for the landing page. Keep it true: "today" means it exists in v0.2,
+// "tested" means it exists and was tested on OpenShift AI 3.5 (3 Dec 2026),
 // "coming" means it is planned (docs/design/kweight-crd.md in the main repository).
 
 export interface Feature {
   title: string;
   text: string;
-  status: "today" | "preview" | "coming";
+  status: "today" | "tested" | "coming";
 }
 
 export const features: Feature[] = [
@@ -46,7 +46,7 @@ export const features: Feature[] = [
   },
   {
     title: "Small staging volume, no stored secrets",
-    text: "Only the file in transit is stored locally. Hugging Face tokens stay in memory. S3 keys stay in the connection Secrets and never reach the browser.",
+    text: "Only the file in transit is stored locally. Hugging Face tokens stay in memory, or with the operator in a Secret owned by the import. S3 keys stay in the connection Secrets and never reach the browser.",
     status: "today",
   },
   {
@@ -56,12 +56,12 @@ export const features: Feature[] = [
   },
   {
     title: "KWeight resource and operator",
-    text: "One Kubernetes resource per import: oc apply, oc get kweights. Each import runs as a Job in the project, and the web UI creates KWeights. Turn it on with operator.enabled in the chart.",
-    status: "preview",
+    text: "One Kubernetes resource per import: oc apply, oc get kweights. A Go operator runs each import as a Job in the project. Retry, suspend, conflict checks, deletionPolicy. Turn it on with operator.enabled=true.",
+    status: "tested",
   },
   {
     title: "PVC targets",
     text: "Import into a PersistentVolumeClaim (cluster storage) in the project. Files are written in place, one model per PVC. The PVC is marked as model storage, so the OpenShift AI dashboard offers it in Deploy model.",
-    status: "preview",
+    status: "tested",
   },
 ];

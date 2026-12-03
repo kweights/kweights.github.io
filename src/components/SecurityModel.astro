@@ -30,8 +30,8 @@ const rules = [
     text: "They stay in the connection Secrets. kweights reads them when a job runs. Jobs store the project, connection name and user, not keys.",
   },
   {
-    title: "Tokens in memory only",
-    text: "Hugging Face tokens are kept in memory for the duration of a job and never saved.",
+    title: "Tokens never saved by the web app",
+    text: "Hugging Face tokens stay in memory for one job. With the operator, a token goes into a Secret in the project, owned by the import and deleted with it.",
   },
   {
     title: "Access checked again",
@@ -39,7 +39,7 @@ const rules = [
   },
   {
     title: "Least privilege",
-    text: "The service account lists namespaces, reads Secrets and creates SubjectAccessReviews. Nothing else. It can be limited to listed namespaces.",
+    text: "The web app lists namespaces, reads Secrets and creates SubjectAccessReviews; with the operator it also manages KWeights. Each import Job may only report its own status.",
   },
   {
     title: "Jobs are private",

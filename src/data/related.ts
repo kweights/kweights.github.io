@@ -28,7 +28,7 @@ export const related: Related[] = [
     href: "https://github.com/kubeflow/hub",
     by: "Kubeflow",
     does: "A Job that copies a whole repository (hf://, s3:// or https://) to S3, or to an OCI registry as a ModelCar.",
-    next: "kweights does not repeat the OCI part. It adds file selection, completeness checks, resume and per-project RBAC, and PVC targets (preview). Registering in Model Registry is on the roadmap.",
+    next: "kweights does not repeat the OCI part. It adds file selection, completeness checks, resume and per-project RBAC, and PVC targets. Registering in Model Registry is on the roadmap.",
   },
   {
     name: "KServe hf:// storage URI",
@@ -49,7 +49,7 @@ export const registryTable: {
   row: string;
   registry: string;
   kweights: string;
-  /** Short status tag, e.g. "preview": the code exists, not yet tested on a cluster. */
+  /** Optional short status tag shown before the kweights cell. */
   tag?: string;
 }[] = [
   {
@@ -72,7 +72,6 @@ export const registryTable: {
     row: "PVC target",
     registry: "No",
     kweights: "Yes, marked as model storage for the dashboard",
-    tag: "preview",
   },
   {
     row: "Who may import",

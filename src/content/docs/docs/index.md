@@ -5,10 +5,11 @@ description: What kweights is, what it does today, and what is planned.
 
 kweights loads Hugging Face models into Kubernetes and OpenShift AI, verified and ready to serve.
 
-:::caution[Early development]
-kweights v0.1 is a web app with a Helm chart. The backend, web UI, images and chart exist and
-pass their tests. The `KWeight` resource and its operator are in preview. Nothing has been tried
-on a cluster yet, and there is no release.
+:::note[Status: v0.2, no release yet]
+kweights v0.2 is a web app, a Helm chart, the `KWeight` resource and its operator. The operator
+and imports into S3 connections and PVCs were tested on OpenShift AI 3.5. There is no release
+yet: the [installation guide](/docs/getting-started/installation/) shows how to build the
+images.
 :::
 
 ## The problem
@@ -34,21 +35,22 @@ kweights is a small web service that runs in the cluster.
 
 Who may import where is decided by the cluster's own RBAC.
 
-## Today and planned
+## Done and planned
 
-| Feature                                                                    | Status         |
-| -------------------------------------------------------------------------- | -------------- |
-| Web app: Import, Models and Activity pages                                 | v0.1           |
-| S3 connections of OpenShift AI data science projects, or one shared bucket | v0.1           |
-| Kubernetes RBAC per project, checked with `SubjectAccessReview`            | v0.1           |
-| Sign-in: OpenShift login, OpenID Connect, trusted proxy                    | v0.1           |
-| File selection, completeness checks, provenance file, deploy hint          | v0.1           |
-| Background jobs that survive browser close and restarts                    | v0.1           |
-| Helm chart, Prometheus metrics                                             | v0.1           |
-| `KWeight` custom resource and operator (`oc get kweights`)                 | Preview (v0.2) |
-| PVC targets, marked as model storage for the dashboard                     | Preview (v0.2) |
-| Register imported models in Model Registry                                 | Planned, later |
-| Install from OperatorHub                                                   | Planned, later |
+| Feature                                                                    | Status                           |
+| -------------------------------------------------------------------------- | -------------------------------- |
+| Web app: Import, Models and Activity pages                                 | v0.1                             |
+| S3 connections of OpenShift AI data science projects, or one shared bucket | v0.1                             |
+| Kubernetes RBAC per project, checked with `SubjectAccessReview`            | v0.1                             |
+| Sign-in: OpenShift login, OpenID Connect, trusted proxy                    | v0.1                             |
+| File selection, completeness checks, provenance file, deploy hint          | v0.1                             |
+| Background jobs that survive browser close and restarts                    | v0.1                             |
+| Helm chart, Prometheus metrics                                             | v0.1                             |
+| `KWeight` custom resource and operator (`oc get kweights`)                 | v0.2, tested on OpenShift AI 3.5 |
+| PVC targets, marked as model storage for the dashboard                     | v0.2, tested on OpenShift AI 3.5 |
+| First release (v0.2.0): published images and chart                         | Next                             |
+| Install from OperatorHub                                                   | Planned                          |
+| Register imported models in Model Registry                                 | Planned                          |
 
 ## Where to go next
 

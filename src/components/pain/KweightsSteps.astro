@@ -1,5 +1,5 @@
 ---
-// "With kweights": the same model, imported with the kweights web app (v0.1).
+// "With kweights": the same model, imported with the kweights web app (v0.2).
 // Labels follow the real app (frontend/src/pages in the main repository).
 import "../../styles/mock.css";
 import Stepper from "../Stepper.astro";
@@ -205,9 +205,9 @@ const provenance = `{
       admins can delete them from the same page.
     </p>
     <p class="mk-help">
-      <span class="tag tag-coming">preview</span> The same import as a Kubernetes resource (
-      <code>oc get kweights</code>), with the deploy pair in its status, and PVC targets marked as
-      model storage for the dashboard.
+      With a PVC as the target, kweights marks the PVC as model storage, and Deploy model offers it
+      under cluster storage. With the operator, each import is also a Kubernetes resource (
+      <code>oc get kweights</code>) with the deploy pair in its status.
     </p>
   </div>
 </Stepper>

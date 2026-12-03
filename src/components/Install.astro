@@ -54,10 +54,11 @@ helm install kweights deploy/helm/kweights \\
     </SectionHead>
 
     <p class="warning">
-      <strong>No release yet.</strong> The image <code>ghcr.io/kweights/kweights</code> is not
-      published. Build it from the repository and add{" "}
+      <strong>No release yet.</strong> CI builds the images, but they stay private until the first
+      release (v0.2.0). Build them from the repository and add{" "}
       <code>--set image.repository=&lt;registry&gt;/kweights</code>. The{" "}
-      <a href="/docs/getting-started/installation/">installation guide</a> shows how.
+      <a href="/docs/getting-started/installation/">installation guide</a> shows how. Add{" "}
+      <code>--set operator.enabled=true</code> for the operator and PVC targets.
     </p>
 
     <div class="install" data-install>

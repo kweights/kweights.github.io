@@ -5,35 +5,33 @@ import SectionHead from "./SectionHead.astro";
 const milestones = [
   {
     version: "v0.1",
-    state: "In progress",
-    current: true,
+    state: "Done",
     title: "Web app and Helm chart",
     items: [
-      "Import, Models and Activity pages; RBAC; sign-in modes; checks; metrics. Built and tested.",
-      "Images on ghcr.io and the Helm chart, built and tested in CI.",
-      "Still to do: a first test on an OpenShift AI cluster, then the 0.1.0 release.",
+      "Import, Models and Activity pages; RBAC; sign-in modes; checks; metrics.",
+      "Container image and Helm chart, built and tested in CI.",
     ],
   },
   {
     version: "v0.2",
-    state: "Preview",
+    state: "Done",
     current: true,
-    title: "KWeight resource and operator",
+    title: "KWeight resource, operator, PVC targets",
     items: [
-      "A KWeight custom resource per import: oc get kweights. Written and tested in CI.",
+      "A KWeight custom resource per import: oc get kweights.",
       "A Go operator runs each import as a Job in the project.",
       "PVC targets, marked as model storage for the OpenShift AI dashboard.",
-      "The web UI creates KWeights, into an S3 connection or a PVC.",
-      "Still to do: a test on a cluster. Off by default until then (operator.enabled).",
+      "Tested on OpenShift AI 3.5. Off by default: operator.enabled=true.",
     ],
   },
   {
-    version: "Later",
+    version: "Next",
     state: "Planned",
-    title: "Model Registry and OperatorHub",
+    title: "Release, OperatorHub, Model Registry",
     items: [
-      "Register imported models in the Model Registry (its tools can then build a ModelCar).",
+      "The v0.2.0 tag: published images and chart.",
       "Install through OperatorHub (OLM).",
+      "Register imported models in the Model Registry.",
     ],
   },
 ];
@@ -45,16 +43,16 @@ const milestones = [
       id="roadmap-title"
       number="08"
       eyebrow="Roadmap"
-      title="Helm chart today, operator in preview."
+      title="Operator done. First release next."
     >
-      <p>kweights is in early development. There is no release yet.</p>
+      <p>v0.2 is tested on OpenShift AI 3.5. There is no release yet: the v0.2.0 tag comes next.</p>
     </SectionHead>
     <ol class="road">
       {milestones.map((m) => (
         <li class:list={{ current: m.current }}>
           <p class="ver">
             <span class="version">{m.version}</span>
-            <span class:list={["tag", m.state === "In progress" ? "tag-today" : "tag-coming"]}>
+            <span class:list={["tag", m.state === "Done" ? "tag-today" : "tag-coming"]}>
               {m.state}
             </span>
           </p>

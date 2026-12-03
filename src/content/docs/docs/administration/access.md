@@ -15,6 +15,10 @@ user's name and groups:
 | May the user `get` `secrets` in the namespace?                                       | See the project and its S3 connections, import, check models |
 | May the user `create` `rolebindings` (`rbac.authorization.k8s.io`) in the namespace? | Also delete models                                           |
 
+With the operator (`operator.enabled=true`), an import is a KWeight. kweights then also asks:
+may the user `create` `kweights` in the namespace? The chart adds that right to the `edit` and
+`admin` roles, and read access to `view`. This covers imports into S3 connections and PVCs.
+
 In OpenShift AI terms: the `edit` role may import, the `admin` role may also delete.
 Users need no new roles. To let someone import into a project, give them `edit` in that project,
 as you would for the dashboard.
@@ -57,6 +61,10 @@ Members of `adminGroups` see all jobs.
 | `namespaces`           | `list`, `get` | Find data science projects                          |
 | `secrets`              | `get`, `list` | Read S3 connections when the user may read them too |
 | `subjectaccessreviews` | `create`      | Ask what the user may do                            |
+
+With the operator, the web app may also manage KWeights, create and patch Secrets (tokens
+typed in the page), and list PVCs. The operator's own rights are listed in
+[security](/docs/concepts/security/).
 
 By default the Secret permissions are cluster-wide. To limit them, list the namespaces:
 

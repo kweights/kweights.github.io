@@ -10,8 +10,9 @@ The chart is in `deploy/helm/kweights` in the [main repository](https://github.c
 
 ## Before you start
 
-- OpenShift 4.14 or later with OpenShift AI (or Open Data Hub). Data science projects and
-  their S3 connections come from the OpenShift AI dashboard.
+- OpenShift 4.14 or later with OpenShift AI (or Open Data Hub). Data science projects, their
+  S3 connections and their cluster storage (PVCs) come from the OpenShift AI dashboard.
+  kweights v0.2 was tested on OpenShift AI 3.5.3 with OpenShift 4.22.
 - Helm 3 or Helm 4. CI tests the chart with Helm 3.22 and 4.3.
 - Cluster admin rights for the install. The chart creates a ClusterRole and ClusterRoleBindings
   (or RoleBindings in the namespaces you list).
@@ -19,22 +20,27 @@ The chart is in `deploy/helm/kweights` in the [main repository](https://github.c
   each import that runs at the same time (default: 2 imports, 100 GiB).
 - Egress to `huggingface.co` and its file hosts, or a Hub mirror (`imports.hfEndpoint`).
 
-## Build the image
+## Build the images
 
 :::note
-CI publishes `ghcr.io/kweights/kweights:main` and `ghcr.io/kweights/kweights-operator:main`.
-While the code repository is private, these images are private too. Until the first release,
-build the image and push it to a registry the cluster can pull from.
+CI publishes the images `ghcr.io/kweights/kweights` and `ghcr.io/kweights/kweights-operator`
+with the tag `main` (and `sha-<commit>`). Releases will add a version tag; the first will be
+v0.2.0. While the code repository is private, the images are private too. Give the cluster a
+pull secret, or build the images and push them to a registry the cluster can pull from.
 :::
 
 ```bash
 git clone https://github.com/kweights/kweights.git
 cd kweights
-podman build -t <registry>/kweights:0.1.0 -f Containerfile .
-podman push <registry>/kweights:0.1.0
+podman build -t <registry>/kweights:0.2.0 -f Containerfile .
+podman push <registry>/kweights:0.2.0
+# Only for the operator (operator.enabled=true):
+podman build -t <registry>/kweights-operator:0.2.0 operator/
+podman push <registry>/kweights-operator:0.2.0
 ```
 
-Then add `--set image.repository=<registry>/kweights` to the commands below.
+Then add `--set image.repository=<registry>/kweights` to the commands below, and
+`--set operator.image.repository=<registry>/kweights-operator` with the operator.
 
 ## Pick a sign-in mode
 
@@ -142,9 +148,37 @@ oc get route kweights -n kweights -o jsonpath='https://{.spec.host}{"\n"}'
 ## Give people access
 
 kweights asks the cluster what each user may do in each project.
-Users with the `edit` role in a project may import into its connections.
-Users with the `admin` role may also delete models.
+Users with the `edit` role in a project may import into its connections (and, with the
+operator, its PVCs). Users with the `admin` role may also delete models.
 See [access and permissions](/docs/administration/access/).
+
+## The operator and PVC targets
+
+The operator is off by default. Turn it on with one value, at install or later:
+
+```bash
+helm upgrade --install kweights deploy/helm/kweights -n kweights --reuse-values \
+  --set operator.enabled=true
+```
+
+This installs:
+
+- the `KWeight` CustomResourceDefinition (`oc get kweights`). It stays when the chart is
+  uninstalled, so the KWeights are not lost;
+- the operator (`ghcr.io/kweights/kweights-operator`). It runs each import as a Job in the
+  KWeight's project, with the kweights image as the importer;
+- roles: project editors and admins may create KWeights, viewers may read them.
+
+The web page then creates KWeights instead of downloading in its own pod
+(`operator.webImports=true`). The Import page can then store a model on a PVC too. The web
+app's service account may then also create and patch Secrets, for tokens typed in the page.
+
+The operator works in every namespace, also when `connections.namespaces` limits the web page.
+It creates a ServiceAccount, Role and RoleBinding `kweights-importer` in each project that
+runs an import. On plain Kubernetes, set `operator.openshiftCA=false`.
+
+The operator and PVC imports were tested on OpenShift AI 3.5. See
+[the KWeight resource](/docs/concepts/kweight-resource/).
 
 ## Upgrade and uninstall
 
@@ -154,25 +188,16 @@ helm uninstall kweights -n kweights
 ```
 
 An upgrade restarts the pod. Running imports are marked "interrupted"; resume them on the
-Activity page. Uninstall keeps the models in the buckets. It deletes the data volume with the
-job list.
+Activity page. Uninstall keeps the models in the buckets and on the PVCs. It deletes the data
+volume with the job list.
 
-## The operator (preview)
-
-```bash
-helm upgrade kweights deploy/helm/kweights -n kweights --reuse-values --set operator.enabled=true
-```
-
-This adds the `KWeight` resource, the operator and roles. Imports then run as Jobs in each
-project, and the Import page can store models on a PVC. It has not been tested on a cluster
-yet. See [the KWeight resource](/docs/concepts/kweight-resource/).
-
-Uninstall keeps the CRD and the KWeights. To remove them too, run
-`oc delete kweights --all -A` before `helm uninstall`.
+Uninstall keeps the KWeight CRD and the KWeights. To remove them too, run
+`oc delete kweights --all -A` before `helm uninstall`: the operator must still run to remove
+their finalizers. Then, after the uninstall, run `oc delete crd kweights.kweights.github.io`.
 
 ## Next steps
 
 - [Import your first model](/docs/getting-started/first-import/).
-- Choose [where models are stored](/docs/administration/storage/): project connections or one
-  shared bucket.
+- Choose [where models are stored](/docs/administration/storage/): project connections, PVCs or
+  one shared bucket.
 - See every [Helm value](/docs/reference/helm-values/).

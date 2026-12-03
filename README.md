@@ -63,7 +63,7 @@ After `npm ci`, `npm run build` works offline.
 3. Add its slug (`docs/user-guides/my-page`) to `src/sidebar.mjs`.
 4. Run `npm run lint` and `npm run build`.
 
-Mark anything that does not exist yet as planned, with a `:::caution[Planned for v0.2]` aside
+Mark anything that does not exist yet as planned, with a `:::caution[Planned for v0.3]` aside
 or a `sidebar.badge`. Write plain, short sentences, with real file names and commands.
 
 ## Where the content comes from

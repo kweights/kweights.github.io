@@ -38,7 +38,7 @@ The chart is in `deploy/helm/kweights`. Set values with `--set`, `--set-json` or
 | `networkPolicy.enabled`                                  | `true`                                        | Create the NetworkPolicy                                                                   |
 | `resources`                                              | 100m CPU, 512Mi to 2Gi memory                 | App container resources                                                                    |
 | `extraEnv`, `extraVolumes`, `extraVolumeMounts`          | empty                                         | Anything else                                                                              |
-| `operator.enabled`                                       | `false`                                       | Install the operator and the KWeight CRD (preview)                                         |
+| `operator.enabled`                                       | `false`                                       | Install the operator and the KWeight CRD                                                   |
 | `operator.webImports`                                    | `true`                                        | The web page creates KWeights                                                              |
 | `operator.installCRD`, `.aggregateRoles`                 | `true`                                        | CRD, and KWeight rights in the edit, admin and view roles                                  |
 | `operator.importer.stagingSize`                          | `100Gi`                                       | Staging volume of S3 imports (largest file)                                                |

@@ -1,16 +1,13 @@
 ---
 title: The KWeight resource
-description: One Kubernetes resource per model import, run by the kweights operator. Preview.
-sidebar:
-  badge:
-    text: Preview
-    variant: caution
+description: One Kubernetes resource per model import, into an S3 connection or a PVC, run by the kweights operator.
 ---
 
-:::caution[Preview]
-The `KWeight` resource and the operator are written and tested in CI, but not yet on a cluster.
-The chart installs them only with `operator.enabled=true`. Fields may change before the first
-release (the API version is `v1alpha1`).
+:::note[Tested on OpenShift AI 3.5]
+The `KWeight` resource and the operator were tested on OpenShift AI 3.5.3 (OpenShift 4.22):
+imports into an S3 connection and into a PVC, conflict detection, retry and
+`deletionPolicy: Delete`. The chart installs them only with `operator.enabled=true`. The API
+version is `v1alpha1`: fields may change before 1.0.
 :::
 
 ## Goal
@@ -26,7 +23,8 @@ qwen-27b-gguf   unsloth/Qwen3.8-27B-GGUF   s3:my-s3/qwen-27b-gguf          gguf 
 glm-flash       zai-org/GLM-5.3-Flash      pvc:glm-models/glm-5.3-flash    safetensors   305.8Gi    Copying   2m
 ```
 
-The short name is `kw`: `oc get kw`. The web UI creates KWeights too.
+The short name is `kw`: `oc get kw`. The web UI creates KWeights too; that path has not been
+tested in a browser yet.
 
 ## Turn it on
 
