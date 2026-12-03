@@ -36,10 +36,38 @@ import KweightsSteps from "./pain/KweightsSteps.astro";
       <h3 class="mode-title no-js-only">With kweights</h3>
       <KweightsSteps />
     </div>
-    <p class="footnote">
-      Illustrations, shortened. Sizes are those of <code>openai/gpt-oss-20b</code>. kweights v0.2 is
-      a web app, a Helm chart and an optional operator; it has not had a release yet.
-    </p>
+    <aside class="background" aria-labelledby="background-title">
+      <div class="bg-head">
+        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <div>
+          <p class="bg-eyebrow">Background</p>
+          <h3 id="background-title">Why kweights exists</h3>
+        </div>
+      </div>
+      <ol class="bg-steps">
+        <li>
+          <span class="bg-label">In my lab</span>
+          <p>
+            kweights started as a tool for my own lab. Getting a model from Hugging Face into
+            OpenShift AI by hand took a workbench, a script and a lot of checking.
+          </p>
+        </li>
+        <li>
+          <span class="bg-label">At customers</span>
+          <p>
+            Then I saw the same problem at customers. Most of them serve models from S3, not from
+            OCI images. They move weights between laptops, notebooks and buckets.
+          </p>
+        </li>
+        <li class="bg-now">
+          <span class="bg-label">With kweights</span>
+          <p>
+            kweights does those steps inside the cluster, for every project, with the cluster's own
+            permissions.
+          </p>
+        </li>
+      </ol>
+    </aside>
   </div>
 </section>
 
@@ -55,6 +83,90 @@ import KweightsSteps from "./pain/KweightsSteps.astro";
 </script>
 
 <style>
+  .background {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface);
+  }
+
+  .bg-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bg-eyebrow {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .bg-head h3 {
+    margin: 0.15rem 0 0;
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  }
+
+  .bg-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    counter-reset: bg;
+  }
+
+  @media (max-width: 860px) {
+    .bg-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bg-steps li {
+    position: relative;
+    padding: 1rem 1.1rem 1.1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line-strong);
+    background: var(--surface-2);
+    counter-increment: bg;
+  }
+
+  .bg-steps li.bg-now {
+    border-color: var(--accent);
+    border-top-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .bg-label {
+    display: block;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .bg-label::before {
+    content: "0" counter(bg) " ";
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .bg-steps p {
+    margin: 0.45rem 0 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .bg-now p {
+    color: var(--text);
+  }
+
   .switch {
     display: inline-flex;
     padding: 0.3rem;
@@ -100,11 +212,5 @@ import KweightsSteps from "./pain/KweightsSteps.astro";
   .mode-title {
     font-size: 1.6rem;
     margin-bottom: 1.5rem;
-  }
-
-  .footnote {
-    margin-top: 2.5rem;
-    font-size: 0.85rem;
-    color: var(--text-muted);
   }
 </style>

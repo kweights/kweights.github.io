@@ -1,5 +1,5 @@
 ---
-// A real import, recorded in the web app on OpenShift AI 3.5, plus the longer story in a dialog.
+// A real import, recorded in the web app on OpenShift AI 3.5.
 import SectionHead from "./SectionHead.astro";
 import DemoVideo from "./DemoVideo.astro";
 ---
@@ -11,7 +11,7 @@ import DemoVideo from "./DemoVideo.astro";
         Recorded with the web app on OpenShift AI 3.5. The model is{" "}
         <code>unsloth/Qwen3-0.6B-GGUF</code>. kweights ticks one GGUF file and skips the other
         quantizations. The import runs in the background, the check passes, and the Models page
-        shows what to enter in <strong>Deploy model</strong>. No sound.
+        shows what to enter in <strong>Deploy model</strong>.
       </p>
     </SectionHead>
 
@@ -22,96 +22,17 @@ import DemoVideo from "./DemoVideo.astro";
         width={860}
         height={538}
       />
-      <p class="more">
-        <a href="/media/kweights-story-full.mp4" data-story-open>
-          Watch the 2-minute story
-        </a>
-        <span>
-          2:43. The steps by hand in a workbench, the same import with kweights, then a real import.
-        </span>
-      </p>
     </div>
-
-    <dialog class="story" data-story aria-labelledby="story-title">
-      <div class="story-head">
-        <h3 id="story-title">The 2-minute story</h3>
-        <button type="button" class="btn btn-ghost btn-small" data-story-close>
-          Close
-        </button>
-      </div>
-      <DemoVideo
-        name="kweights-story-full"
-        label="By hand in an OpenShift AI workbench, then with kweights, then a real import in the web app."
-        width={1280}
-        height={800}
-        autoplay={false}
-        webm={false}
-      />
-    </dialog>
   </div>
 </section>
 
 <script>
   import { initVideos } from "../scripts/video";
   initVideos();
-
-  const dialog = document.querySelector<HTMLDialogElement>("[data-story]");
-  const open = document.querySelector<HTMLAnchorElement>("[data-story-open]");
-  if (dialog && open && typeof dialog.showModal === "function") {
-    const video = dialog.querySelector("video");
-    open.addEventListener("click", (e) => {
-      e.preventDefault();
-      dialog.showModal();
-    });
-    dialog.querySelector("[data-story-close]")?.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close(); // a click on the backdrop
-    });
-    dialog.addEventListener("close", () => video?.pause());
-  }
 </script>
 
 <style>
   .player {
     max-width: 960px;
-  }
-
-  .more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    align-items: baseline;
-    margin: 1rem 0 0;
-    color: var(--text-muted);
-  }
-
-  .more a {
-    font-weight: 600;
-  }
-
-  .story {
-    width: min(1100px, 94vw);
-    padding: 1rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text);
-  }
-
-  .story::backdrop {
-    background: rgb(0 0 0 / 0.7);
-  }
-
-  .story-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .story-head h3 {
-    margin: 0;
-    font-size: 1.05rem;
   }
 </style>
