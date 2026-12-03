@@ -7,6 +7,7 @@ sidebar:
 
 kweights installs with a Helm chart, in its own namespace.
 The chart is in `deploy/helm/kweights` in the [main repository](https://github.com/kweights/kweights).
+The repository is private until the first release, v0.2.0. The steps below are for that release.
 
 ## Before you start
 
